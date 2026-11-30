@@ -419,6 +419,7 @@
 const DATA = {
   live: "2026.12.01",
   updated: "2026.12.01 07:25",
+  todayVerb: "임시저장",
   briefing: "오늘 아침 네이버 2편·티스토리 1편을 임시저장했습니다. 13:30 AI 구독지원 강의 전에 점검!",
   stats: [
     { v: "4",  u: "채널",  k: "가동 중",                       tone: "t-pink"  },
@@ -525,11 +526,11 @@ $("#briefing").textContent = DATA.briefing;
 $("#todayLabel").textContent = dayEn;
 $("#checkDate").textContent = dayKo;
 
-/* 히어로 칩 — stats[0]=가동 채널, [1]=오늘 발행, [2]=임시저장 */
+/* 히어로 칩 — stats[0]=가동 채널, [1]=오늘 발행/임시저장(DATA.todayVerb), [2]=임시저장 총계 */
 const s0 = DATA.stats[0] || {}, s1 = DATA.stats[1] || {}, s2 = DATA.stats[2] || {};
 $("#chips").innerHTML = [
   { c: "var(--sage)",  t: `가동 ${s0.v || 0}채널` },
-  { c: "var(--pink)",  t: `오늘 발행 ${s1.v || 0}편` },
+  { c: "var(--pink)",  t: `오늘 ${DATA.todayVerb || "발행"} ${s1.v || 0}편` },
   { c: "var(--gold)",  t: `임시저장 ${s2.v || 0}건` }
 ].map(x => `<span class="chip"><i style="background:${x.c}"></i>${x.t}</span>`).join("");
 
