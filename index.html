@@ -299,12 +299,12 @@
 
       <div class="sec">
         <h2>다가오는 주요 일정 · 마감</h2>
-        <span class="hint">4건</span>
+        <span class="hint" id="schedHint"></span>
       </div>
       <div class="sched" id="sched-home"></div>
 
       <footer class="foot">
-        <p><b>기준 2026.11.30 18:45</b> · 찰떡이 정리한 스냅샷입니다.</p>
+        <p><b>기준 <span class="u">2026.11.30 18:45</span></b> · 찰떡이 정리한 스냅샷입니다.</p>
         <p>공개 페이지입니다. 고객 개인정보·연락처·매출·계정 정보는 싣지 않습니다.</p>
       </footer>
     </section>
@@ -317,7 +317,7 @@
         <p>일정이 다가오면 아침 7시 브리핑에서 다시 짚어 드립니다.</p>
         <div class="bar-row"><span>이번 주 마감</span><span>11/30 · 12/01</span></div>
       </div>
-      <footer class="foot"><p><b>기준 2026.11.30 18:45</b> · 일정은 바뀔 수 있어요. 확정되면 알려 주세요.</p></footer>
+      <footer class="foot"><p><b>기준 <span class="u">2026.11.30 18:45</span></b> · 일정은 바뀔 수 있어요. 확정되면 알려 주세요.</p></footer>
     </section>
 
     <!-- ============ CHECK ============ -->
@@ -487,6 +487,8 @@ const schedHTML = DATA.schedule.map(e => `
   </div>`).join("");
 $("#sched-home").innerHTML = schedHTML;
 $("#sched-all").innerHTML = schedHTML;
+$("#schedHint").textContent = DATA.schedule.length + "건";
+document.querySelectorAll(".foot .u").forEach(el => { el.textContent = DATA.updated; });
 
 $("#checks").innerHTML = DATA.checks.map(c => `
   <div class="task" data-id="${c.id}" role="checkbox" aria-checked="false" tabindex="0">
