@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>나두AI 비서실 · NADOOAI Office</title>
+<meta name="description" content="나두AI 비서실 채널 현황판 — 네이버 블로그·티스토리·스레드·당근 진행 상황과 오늘 할 일.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="나두AI 비서실">
+<meta name="theme-color" content="#fbf5ee">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="assets/chaltteok-office.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  :root{
+    --bg:#fbf5ee;
+    --card:#fffdfa;
+    --ink:#3a2c26;
+    --ink-soft:#6d594e;
+    --muted:#9d8a7d;
+    --line:#f1e3d6;
+    --pink:#f6b3c3;
+    --pink-2:#e2819b;
+    --pink-soft:#fdeef2;
+    --sage:#8fae94;
+    --sage-soft:#eef4ee;
+    --gold:#d79a52;
+    --gold-soft:#fbf0e0;
+    --lilac:#a99bd0;
+    --lilac-soft:#f1eefa;
+    --shadow:0 10px 28px rgba(122,84,64,.09);
+    --shadow-sm:0 4px 14px rgba(122,84,64,.07);
+    --r:20px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 420px at 8% -8%, #ffe9ef 0%, rgba(255,233,239,0) 62%),
+      radial-gradient(760px 380px at 108% 4%, #fdf1df 0%, rgba(253,241,223,0) 60%),
+      var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+    font-size:15px;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    letter-spacing:-0.01em;
+  }
+  img{display:block;max-width:100%}
+  button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+  h2{margin:0}
+  .app{max-width:560px;margin:0 auto;padding:0 18px calc(96px + env(safe-area-inset-bottom))}
+
+  /* ---------- header ---------- */
+  .topbar{display:flex;align-items:center;gap:12px;padding:22px 2px 18px}
+  .avatar{
+    width:44px;height:44px;border-radius:14px;overflow:hidden;flex:none;
+    box-shadow:0 6px 16px rgba(226,129,155,.28);border:1.5px solid #fff;background:#fff;
+  }
+  .avatar img{width:100%;height:100%;object-fit:cover}
+  .brand{flex:1;min-width:0}
+  .brand h1{margin:0;font-size:19px;font-weight:800;letter-spacing:-0.03em;line-height:1.2}
+  .brand p{margin:3px 0 0;font-size:10.5px;font-weight:700;letter-spacing:.16em;color:var(--muted)}
+  .live{
+    display:inline-flex;align-items:center;gap:6px;flex:none;
+    padding:7px 11px;border-radius:999px;
+    background:#fff;box-shadow:var(--shadow-sm);
+    font-size:11px;font-weight:800;color:var(--ink-soft);letter-spacing:-0.01em;
+    border:1px solid #fff;
+  }
+  .live .pulse{width:7px;height:7px;border-radius:50%;background:#e8617f;box-shadow:0 0 0 0 rgba(232,97,127,.55);animation:pulse 2.4s infinite}
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(232,97,127,.5)}
+    70%{box-shadow:0 0 0 7px rgba(232,97,127,0)}
+    100%{box-shadow:0 0 0 0 rgba(232,97,127,0)}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;margin:0 0 18px;border-radius:24px;overflow:hidden;
+    box-shadow:var(--shadow);background:#f3e6dc;aspect-ratio:16/10;
+  }
+  .hero img{width:100%;height:100%;object-fit:cover}
+  .hero:after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(70,40,30,0) 38%,rgba(70,40,30,.34) 100%);
+    pointer-events:none;
+  }
+  .bubble{
+    position:absolute;z-index:2;left:12px;bottom:12px;right:auto;max-width:min(88%,330px);
+    padding:11px 14px;border-radius:16px 16px 16px 5px;
+    background:rgba(255,253,250,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    box-shadow:0 8px 20px rgba(60,35,25,.16);
+    font-size:13px;font-weight:700;line-height:1.45;color:var(--ink);letter-spacing:-0.02em;
+  }
+  .bubble .who{display:block;font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--pink-2);margin-bottom:2px}
+  .hero-tag{
+    position:absolute;z-index:2;top:12px;left:12px;
+    padding:5px 10px;border-radius:999px;background:rgba(255,253,250,.85);backdrop-filter:blur(6px);
+    font-size:10.5px;font-weight:800;color:#7a5a48;letter-spacing:-0.01em;
+  }
+
+  /* ---------- stats ---------- */
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:22px}
+  .stat{
+    background:var(--card);border-radius:16px;padding:13px 14px 12px;
+    box-shadow:var(--shadow-sm);border:1px solid rgba(255,255,255,.9);
+    position:relative;overflow:hidden;
+  }
+  .stat:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent,var(--pink))}
+  .stat .v{display:flex;align-items:baseline;gap:2px;font-weight:850;letter-spacing:-0.04em;line-height:1.05}
+  .stat .v b{font-size:26px}
+  .stat .v span{font-size:12px;font-weight:800;color:var(--ink-soft)}
+  .stat .k{margin-top:5px;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:-0.01em}
+  .t-pink{--accent:var(--pink)}
+  .t-sage{--accent:var(--sage)}
+  .t-gold{--accent:var(--gold)}
+  .t-lilac{--accent:var(--lilac)}
+
+  /* ---------- section ---------- */
+  .sec{display:flex;align-items:center;justify-content:space-between;margin:0 2px 11px}
+  .sec h2{font-size:14px;font-weight:850;letter-spacing:-0.03em}
+  .sec .hint{font-size:11px;font-weight:700;color:var(--muted)}
+
+  /* ---------- channel cards ---------- */
+  .channels{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:26px;align-items:start}
+  .chan{
+    background:var(--card);border-radius:18px;padding:13px 12px 11px;
+    box-shadow:var(--shadow-sm);border:1px solid rgba(255,255,255,.9);
+    transition:box-shadow .25s ease, transform .25s ease;
+    animation:rise .5s both;
+  }
+  .chan:active{transform:scale(.995)}
+  .chan[open] , .chan.open{grid-column:1 / -1;box-shadow:var(--shadow)}
+  .chan-head{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+  .chan-ico{
+    width:30px;height:30px;flex:none;border-radius:10px;display:grid;place-items:center;
+    font-size:15px;background:var(--tint,#fdeef2);line-height:1;
+  }
+  .chan-name{min-width:0}
+  .chan-name b{display:block;font-size:12.5px;font-weight:850;letter-spacing:-0.03em;line-height:1.25}
+  .chan-name em{display:block;font-style:normal;font-size:10px;font-weight:700;color:var(--muted);margin-top:1px;letter-spacing:-0.01em}
+  .chan-status{display:flex;gap:5px;margin:0 0 9px;font-size:11.5px;font-weight:750;line-height:1.45;color:var(--ink-soft);letter-spacing:-0.02em}
+  .chan-status .dot{width:6px;height:6px;flex:none;margin-top:5px;border-radius:50%;background:var(--sage)}
+  .chan-status .dot.wait{background:var(--gold)}
+  .chan-status .dot.hold{background:var(--lilac)}
+  .chan-more{
+    display:flex;align-items:center;justify-content:space-between;width:100%;
+    padding:7px 9px;border-radius:10px;background:#faf3ec;color:var(--ink-soft);
+    font-size:10.5px;font-weight:800;letter-spacing:-0.02em;
+  }
+  .chan-more svg{transition:transform .25s ease}
+  .chan.open .chan-more svg{transform:rotate(180deg)}
+  .chan-detail{display:none;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+  .chan.open .chan-detail{display:block;animation:fade .3s both}
+  .chan-detail h3{margin:0 0 6px;font-size:10.5px;font-weight:850;color:var(--pink-2);letter-spacing:.02em}
+  .chan-detail h3+h3{margin-top:13px}
+  .chan-detail ul{margin:0;padding:0;list-style:none}
+  .chan-detail li{position:relative;padding-left:13px;font-size:12px;line-height:1.62;color:var(--ink-soft);letter-spacing:-0.02em}
+  .chan-detail li:before{content:"";position:absolute;left:2px;top:8px;width:4px;height:4px;border-radius:50%;background:var(--pink)}
+  .chan-detail li b{color:var(--ink);font-weight:800}
+  .chan-detail .kv{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .chan-detail .kv span{font-size:10.5px;font-weight:800;color:var(--ink-soft);background:#f7efe8;border-radius:8px;padding:5px 8px}
+
+  /* ---------- schedule ---------- */
+  .sched{display:flex;flex-direction:column;gap:9px;margin-bottom:24px}
+  .ev{
+    display:flex;gap:12px;background:var(--card);border-radius:16px;padding:13px 14px;
+    box-shadow:var(--shadow-sm);border:1px solid rgba(255,255,255,.9);position:relative;
+  }
+  .ev.today{background:linear-gradient(180deg,#fff7f9,#fffdfa);border-color:#fbdde5}
+  .ev-date{
+    flex:none;width:52px;text-align:center;padding-top:1px;
+  }
+  .ev-date b{display:block;font-size:15px;font-weight:850;letter-spacing:-0.04em;line-height:1.1;color:var(--ink)}
+  .ev-date em{display:block;font-style:normal;font-size:9.5px;font-weight:800;color:var(--muted);margin-top:3px;letter-spacing:0}
+  .ev-body{min-width:0;flex:1}
+  .ev-body p{margin:0;font-size:13px;font-weight:750;line-height:1.45;letter-spacing:-0.02em}
+  .ev-body small{display:block;margin-top:3px;font-size:11px;color:var(--muted);font-weight:600;letter-spacing:-0.01em}
+  .ev-badge{
+    flex:none;align-self:flex-start;font-size:9.5px;font-weight:850;letter-spacing:0;
+    padding:4px 7px;border-radius:7px;background:#f4ece5;color:var(--ink-soft);white-space:nowrap;
+  }
+  .ev-badge.hot{background:#fde3ea;color:#c9466a}
+  .ev-badge.soon{background:var(--gold-soft);color:#a9722a}
+
+  /* ---------- checklist ---------- */
+  .check-intro{
+    background:linear-gradient(160deg,#fff6f8,#fdf6ee);border-radius:18px;padding:15px 16px;margin-bottom:14px;
+    box-shadow:var(--shadow-sm);border:1px solid #fff;
+  }
+  .check-intro p{margin:0 0 10px;font-size:12.5px;font-weight:700;color:var(--ink-soft);letter-spacing:-0.02em}
+  .bar{height:7px;border-radius:99px;background:#f0e2d8;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--pink),var(--pink-2));transition:width .35s ease}
+  .bar-row{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;font-weight:800;color:var(--muted);margin-top:7px}
+  .list{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+  .task{
+    display:flex;align-items:flex-start;gap:11px;background:var(--card);border-radius:15px;padding:13px 14px;
+    box-shadow:var(--shadow-sm);border:1px solid rgba(255,255,255,.9);cursor:pointer;
+    transition:background .2s ease,opacity .2s ease;
+  }
+  .task .box{
+    flex:none;width:21px;height:21px;margin-top:1px;border-radius:7px;border:1.8px solid #e7d3c6;background:#fff;
+    display:grid;place-items:center;transition:all .2s ease;
+  }
+  .task .box svg{opacity:0;transform:scale(.6);transition:all .2s ease}
+  .task.done .box{background:var(--pink-2);border-color:var(--pink-2)}
+  .task.done .box svg{opacity:1;transform:scale(1)}
+  .task .txt{min-width:0;flex:1}
+  .task .txt b{display:block;font-size:12.5px;font-weight:800;line-height:1.4;letter-spacing:-0.02em}
+  .task .txt small{display:block;font-size:10.5px;color:var(--muted);font-weight:600;margin-top:2px;line-height:1.4}
+  .task.done .txt b{color:var(--muted);text-decoration:line-through;text-decoration-color:#e1c8bb}
+  .reset{align-self:flex-start;font-size:10.5px;font-weight:800;color:var(--muted);padding:6px 0;text-decoration:underline;text-underline-offset:3px}
+
+  /* ---------- footer ---------- */
+  .foot{margin:6px 2px 0;padding:14px 0 0;border-top:1px solid rgba(230,213,200,.7);font-size:10.5px;line-height:1.65;color:#a9968a;letter-spacing:-0.01em}
+  .foot b{color:#8d7a6e;font-weight:800}
+  .foot p{margin:0}
+
+  /* ---------- tabbar ---------- */
+  .tabbar{
+    position:fixed;left:0;right:0;bottom:0;z-index:20;
+    padding:8px 14px calc(8px + env(safe-area-inset-bottom));
+    display:flex;gap:6px;justify-content:center;
+    background:rgba(252,247,241,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-top:1px solid rgba(226,207,192,.55);
+  }
+  .tabbar .tab{
+    flex:1;max-width:170px;display:flex;flex-direction:column;align-items:center;gap:3px;
+    padding:7px 4px 5px;border-radius:14px;color:#a08d80;font-size:10px;font-weight:800;letter-spacing:-0.01em;
+    position:relative;transition:color .2s ease,background .2s ease;
+  }
+  .tabbar .tab svg{width:21px;height:21px;stroke-width:1.9}
+  .tabbar .tab.active{color:#c4576f;background:#fff}
+  .tabbar .tab.active svg{stroke:#c4576f}
+  .tabbar .cnt{
+    position:absolute;top:3px;right:calc(50% - 20px);min-width:16px;height:16px;padding:0 4px;
+    border-radius:99px;background:var(--pink-2);color:#fff;font-size:9.5px;font-weight:850;
+    display:grid;place-items:center;letter-spacing:0;
+  }
+
+  /* ---------- views ---------- */
+  .view{display:none}
+  .view.active{display:block;animation:fade .28s both}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  .page-title{display:flex;align-items:baseline;gap:9px;margin:2px 2px 14px}
+  .page-title h2{font-size:20px;font-weight:850;letter-spacing:-0.04em}
+  .page-title span{font-size:11px;font-weight:700;color:var(--muted)}
+
+  @media (min-width:640px){
+    .stats{grid-template-columns:repeat(4,1fr)}
+    .app{padding-left:0;padding-right:0}
+    .hero{aspect-ratio:16/9}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="avatar"><img src="assets/avatar-96.png" alt="찰떡"></div>
+    <div class="brand">
+      <h1>나두AI 비서실</h1>
+      <p>NADOOAI OFFICE</p>
+    </div>
+    <div class="live"><i class="pulse"></i><span id="liveDate">LIVE · 2026.11.30</span></div>
+  </header>
+
+  <main>
+    <!-- ============ HOME ============ -->
+    <section class="view active" id="view-home">
+      <figure class="hero">
+        <img src="assets/chaltteok-office.png" alt="따뜻한 나무 책상 위 노트북 앞에서 일하는 연분홍 찰떡이" width="1200" height="720" fetchpriority="high">
+        <span class="hero-tag">비서실 풍경 · 찰떡</span>
+        <figcaption class="bubble">
+          <span class="who">오늘의 한 줄</span>
+          <span id="briefing">오늘 블로그 5편 발행, 종부세 카드뉴스 대기 중!</span>
+        </figcaption>
+      </figure>
+
+      <div class="stats" id="stats"></div>
+
+      <div class="sec">
+        <h2>채널 현황</h2>
+        <span class="hint" id="chanHint">4채널 가동</span>
+      </div>
+      <div class="channels" id="channels"></div>
+
+      <div class="sec">
+        <h2>다가오는 주요 일정 · 마감</h2>
+        <span class="hint">4건</span>
+      </div>
+      <div class="sched" id="sched-home"></div>
+
+      <footer class="foot">
+        <p><b>기준 2026.11.30 18:45</b> · 찰떡이 정리한 스냅샷입니다.</p>
+        <p>공개 페이지입니다. 고객 개인정보·연락처·매출·계정 정보는 싣지 않습니다.</p>
+      </footer>
+    </section>
+
+    <!-- ============ SCHEDULE ============ -->
+    <section class="view" id="view-schedule">
+      <div class="page-title"><h2>일정</h2><span>마감과 약속</span></div>
+      <div class="sched" id="sched-all"></div>
+      <div class="check-intro">
+        <p>일정이 다가오면 아침 7시 브리핑에서 다시 짚어 드립니다.</p>
+        <div class="bar-row"><span>이번 주 마감</span><span>11/30 · 12/01</span></div>
+      </div>
+      <footer class="foot"><p><b>기준 2026.11.30 18:45</b> · 일정은 바뀔 수 있어요. 확정되면 알려 주세요.</p></footer>
+    </section>
+
+    <!-- ============ CHECK ============ -->
+    <section class="view" id="view-check">
+      <div class="page-title"><h2>오늘 체크</h2><span id="todayLabel">11/30 월요일</span></div>
+      <div class="check-intro">
+        <p>손으로 하나씩 지워 보세요. 체크 상태는 이 기기에 저장됩니다.</p>
+        <div class="bar"><i id="progressBar"></i></div>
+        <div class="bar-row"><span id="progressText">0 / 0 완료</span><span id="progressPct">0%</span></div>
+      </div>
+      <div class="list" id="checks"></div>
+      <button class="reset" id="resetChecks" type="button">체크 모두 지우기</button>
+      <footer class="foot"><p>스레드·인스타 업로드는 직접 확인 후 올려 주세요. 계정 로그인과 게시는 대표님 손이 필요합니다.</p></footer>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="주요 화면">
+    <button class="tab active" type="button" data-view="home" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg>
+      홈
+    </button>
+    <button class="tab" type="button" data-view="schedule">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M8 14h3"/></svg>
+      일정
+    </button>
+    <button class="tab" type="button" data-view="check">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="m8.4 12.3 2.5 2.5 4.7-5"/></svg>
+      체크
+      <span class="cnt" id="tabCount">0</span>
+    </button>
+  </nav>
+</div>
+
+<script>
+/* ============================================================
+   나두AI 비서실 — 데이터 스냅샷
+   갱신할 때는 이 DATA 객체만 고치면 화면 전체가 바뀝니다.
+   공개 페이지이므로 고객 개인정보·연락처·매출·계정 정보는 넣지 마세요.
+   ============================================================ */
+const DATA = {
+  live: "2026.11.30",
+  updated: "2026.11.30 18:45",
+  briefing: "오늘 블로그 5편 발행, 종부세 카드뉴스 대기 중!",
+  stats: [
+    { v: "4",  u: "채널",  k: "가동 중",                       tone: "t-pink"  },
+    { v: "5",  u: "편",    k: "오늘 네이버 발행",               tone: "t-sage"  },
+    { v: "22", u: "건",    k: "임시저장 · 네이버 16 + 티스토리 6", tone: "t-gold"  },
+    { v: "3",  u: "건",    k: "새 댓글 답글 대기",              tone: "t-lilac" }
+  ],
+  channels: [
+    {
+      id: "naver", ico: "📝", tint: "#eef5ef", name: "네이버 블로그", handle: "nadoo-ai",
+      status: "오늘 5편 발행 (총 313편) · 임시저장 16건", dot: "",
+      kv: ["오늘 5편", "임시저장 16건", "총 313편"],
+      detail: [
+        { h: "오늘 발행한 5편", li: [
+          "<b>전남·광주 87조 교통망</b> — 지역 교통망 확충 건의 내용 정리",
+          "<b>광주 군공항</b> — 이전 일정과 쟁점 한눈에",
+          "<b>광주송정역 KTX</b> — 달라지는 이용 포인트",
+          "<b>AI 영상 편집기 3종</b> — 실무에서 써 본 비교",
+          "<b>REA 팩트체크</b> — 부동산 통계 오해 바로잡기"
+        ]},
+        { h: "답글 기다리는 새 댓글 3건", li: [
+          "<b>상상력집단</b> — 답글 초안 준비됨",
+          "<b>패턴 마스터</b> — 답글 초안 준비됨",
+          "<b>대표와 안부장</b> — 답글 초안 준비됨"
+        ]}
+      ]
+    },
+    {
+      id: "tistory", ico: "🎨", tint: "#fbf0e2", name: "티스토리", handle: "realtaxnote",
+      status: "총 29편 · 임시저장 6건 · 쿠팡 배너 0건", dot: "wait",
+      kv: ["총 29편", "임시저장 6건", "쿠팡 배너 0건"],
+      detail: [
+        { h: "최근 발행", li: [
+          "<b>[2026년 연말 절세]</b> — 올해 안에 챙길 항목",
+          "<b>[부동산 부담부증여]</b> — 증여세·취득세 흐름"
+        ]},
+        { h: "다음 목표", li: [
+          "애드센스 재심사 <b>12월 7~10일경</b> 신청 (제안 일정)",
+          "그 전까지 하루 1~2편씩 발행해 공개 글을 채우는 중"
+        ]}
+      ]
+    },
+    {
+      id: "threads", ico: "🧵", tint: "#f2effa", name: "스레드", handle: "@modenai_realty",
+      status: "프로필 정리 완료 · 첫 글 대기", dot: "hold",
+      kv: ["팔로우 10명 남음", "카드뉴스 5장 대기"],
+      detail: [
+        { h: "프로필 정리 완료", li: [
+          "이름 · 소개 3줄 · 링크 <b>litt.ly/nadooai</b> · 전체 공개 설정",
+          "프로필 팔로우 <b>10명</b> 남음"
+        ]},
+        { h: "올릴 콘텐츠", li: [
+          "<b>2026 종부세 분납·납부유예 5장 카드뉴스</b> 업로드 대기",
+          "첫 글은 카드뉴스로 시작하는 흐름"
+        ]}
+      ]
+    },
+    {
+      id: "danggeun", ico: "🥕", tint: "#fdeef2", name: "당근 비즈프로필", handle: "모든AI부동산 · 나두에이아이",
+      status: "공용 초안 대기", dot: "wait",
+      kv: ["초안 매일 07:00", "게시는 수동 확인"],
+      detail: [
+        { h: "지금 상태", li: [
+          "아침 루틴(<b>07:00</b>) 기반으로 당근 소식 초안이 매일 만들어짐",
+          "초안을 확인한 뒤 직접 게시 (자동 발행 아님)"
+        ]},
+        { h: "다음 할 일", li: [
+          "오늘 초안 확인 → 게시",
+          "지역 소식과 묶어 소상공인에게 도움이 되는 톤 유지"
+        ]}
+      ]
+    }
+  ],
+  schedule: [
+    { d: "11/30", w: "오늘 · 월", title: "GICON 신청 마감", note: "여성기업 · 지원사업 신청 마무리", badge: "D-DAY", cls: "hot", today: true },
+    { d: "11/30", w: "오늘 · 월", title: "개인정보처리방침 컨설팅 마감", note: "사업장 정책 문서 점검", badge: "D-DAY", cls: "hot", today: true },
+    { d: "12/01", w: "화 · 13:30", title: "정부지원 AI 1시간 강의", note: "12:30 알림 예정 · 온라인/오프라인 확인 필요", badge: "D-1", cls: "soon", today: false },
+    { d: "12/07", w: "~12/10", title: "티스토리 애드센스 재심사", note: "공개 글 채운 뒤 신청 (제안 일정)", badge: "D-7", cls: "", today: false },
+    { d: "12월", w: "일정 조율 중", title: "이드로 여성 대표 4명 · AI 3시간 강의", note: "12월 중 · 교재와 실습 구성 준비", badge: "12월", cls: "", today: false }
+  ],
+  checks: [
+    { id: "jongbuse-threads", t: "종부세 카드뉴스 5장 → 스레드 업로드", s: "2026 분납·납부유예 카드뉴스" },
+    { id: "jongbuse-insta",    t: "종부세 카드뉴스 5장 → 인스타 업로드", s: "같은 이미지 재사용" },
+    { id: "comments",          t: "블로그 새 댓글 3건 답글", s: "상상력집단 · 패턴 마스터 · 대표와 안부장" },
+    { id: "threads-follow",    t: "스레드 10명 팔로우", s: "프로필 채우기 마무리" },
+    { id: "danggeun-post",     t: "당근 소식 초안 확인 후 게시", s: "오늘 07:00 초안" }
+  ]
+};
+
+/* ---------------- render ---------------- */
+const $ = (s) => document.querySelector(s);
+const esc = (s) => s; // 내부 데이터만 사용
+
+$("#liveDate").textContent = "LIVE · " + DATA.live;
+$("#briefing").textContent = DATA.briefing;
+
+$("#stats").innerHTML = DATA.stats.map(s => `
+  <div class="stat ${s.tone}">
+    <div class="v"><b>${s.v}</b><span>${s.u}</span></div>
+    <div class="k">${s.k}</div>
+  </div>`).join("");
+
+$("#channels").innerHTML = DATA.channels.map((c, i) => `
+  <article class="chan" data-id="${c.id}" style="animation-delay:${i * 60}ms">
+    <div class="chan-head">
+      <span class="chan-ico" style="--tint:${c.tint}">${c.ico}</span>
+      <div class="chan-name"><b>${c.name}</b><em>${c.handle}</em></div>
+    </div>
+    <p class="chan-status"><i class="dot ${c.dot}"></i><span>${c.status}</span></p>
+    <button class="chan-more" type="button" aria-expanded="false" aria-controls="d-${c.id}">
+      <span>자세히 보기</span>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="chan-detail" id="d-${c.id}">
+      ${c.detail.map(b => `<h3>${b.h}</h3><ul>${b.li.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`).join("")}
+      <div class="kv">${c.kv.map(k => `<span>${k}</span>`).join("")}</div>
+    </div>
+  </article>`).join("");
+
+const schedHTML = DATA.schedule.map(e => `
+  <div class="ev ${e.today ? "today" : ""}">
+    <div class="ev-date"><b>${e.d}</b><em>${e.w}</em></div>
+    <div class="ev-body"><p>${e.title}</p><small>${e.note}</small></div>
+    <span class="ev-badge ${e.cls}">${e.badge}</span>
+  </div>`).join("");
+$("#sched-home").innerHTML = schedHTML;
+$("#sched-all").innerHTML = schedHTML;
+
+$("#checks").innerHTML = DATA.checks.map(c => `
+  <div class="task" data-id="${c.id}" role="checkbox" aria-checked="false" tabindex="0">
+    <span class="box"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span>
+    <span class="txt"><b>${c.t}</b><small>${c.s}</small></span>
+  </div>`).join("");
+
+/* ---------------- channel accordion ---------------- */
+document.querySelectorAll(".chan").forEach(card => {
+  const btn = card.querySelector(".chan-more");
+  btn.addEventListener("click", () => {
+    const open = card.classList.toggle("open");
+    btn.setAttribute("aria-expanded", String(open));
+    btn.querySelector("span").textContent = open ? "접기" : "자세히 보기";
+    if (open) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+});
+
+/* ---------------- tabs ---------------- */
+const views = document.querySelectorAll(".view");
+const tabs = document.querySelectorAll(".tabbar .tab");
+function show(view) {
+  views.forEach(v => v.classList.toggle("active", v.id === "view-" + view));
+  tabs.forEach(t => {
+    const on = t.dataset.view === view;
+    t.classList.toggle("active", on);
+    if (on) t.setAttribute("aria-current", "page"); else t.removeAttribute("aria-current");
+  });
+  window.scrollTo(0, 0);
+  history.replaceState(null, "", view === "home" ? "#" : "#" + view);
+}
+tabs.forEach(t => t.addEventListener("click", () => show(t.dataset.view)));
+const initial = (location.hash || "").replace("#", "");
+if (["schedule", "check"].includes(initial)) show(initial);
+
+/* ---------------- checklist (localStorage) ---------------- */
+const KEY = "nadooai-office-checks-v1";
+function loadState() {
+  try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { return {}; }
+}
+let state = loadState();
+
+function paint() {
+  let done = 0;
+  document.querySelectorAll(".task").forEach(el => {
+    const on = !!state[el.dataset.id];
+    el.classList.toggle("done", on);
+    el.setAttribute("aria-checked", String(on));
+    if (on) done++;
+  });
+  const total = DATA.checks.length;
+  const left = total - done;
+  const pct = total ? Math.round(done / total * 100) : 0;
+  $("#progressBar").style.width = pct + "%";
+  $("#progressText").textContent = `${done} / ${total} 완료`;
+  $("#progressPct").textContent = pct + "%";
+  const badge = $("#tabCount");
+  badge.textContent = String(left);
+  badge.style.display = left ? "grid" : "none";
+}
+
+function toggle(el) {
+  const id = el.dataset.id;
+  if (state[id]) delete state[id]; else state[id] = 1;
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
+  paint();
+}
+
+document.querySelectorAll(".task").forEach(el => {
+  el.addEventListener("click", () => toggle(el));
+  el.addEventListener("keydown", e => {
+    if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggle(el); }
+  });
+});
+
+$("#resetChecks").addEventListener("click", () => {
+  if (!confirm("체크한 항목을 모두 지울까요?")) return;
+  state = {};
+  try { localStorage.removeItem(KEY); } catch {}
+  paint();
+});
+
+paint();
+</script>
+</body>
+</html>
