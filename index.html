@@ -48,6 +48,8 @@
     line-height:1.55;
     -webkit-font-smoothing:antialiased;
     letter-spacing:-0.01em;
+    word-break:keep-all;
+    overflow-wrap:break-word;
   }
   img{display:block;max-width:100%}
   button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
@@ -114,7 +116,7 @@
   .stat .v{display:flex;align-items:baseline;gap:2px;font-weight:850;letter-spacing:-0.04em;line-height:1.05}
   .stat .v b{font-size:26px}
   .stat .v span{font-size:12px;font-weight:800;color:var(--ink-soft)}
-  .stat .k{margin-top:auto;padding-top:5px;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:-0.01em;text-wrap:pretty}
+  .stat .k{margin-top:auto;padding-top:5px;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:-0.01em;word-break:keep-all}
   .t-pink{--accent:var(--pink)}
   .t-sage{--accent:var(--sage)}
   .t-gold{--accent:var(--gold)}
