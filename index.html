@@ -17,6 +17,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <style>
   :root{
+    --art-bg:#fdf1de;
     --bg:#faf4ec;
     --card:#fffdfa;
     --ink:#372a24;
@@ -83,17 +84,12 @@
   .hero{
     position:relative;display:grid;grid-template-columns:1fr;overflow:hidden;
     margin:0 0 18px;border-radius:var(--r-xl);
-    background:linear-gradient(158deg,#fffdf9 0%,#fff9f2 52%,#fcf3e7 100%);
+    background:var(--art-bg);
     border:1px solid rgba(255,255,255,.95);
     box-shadow:var(--shadow);
   }
-  .hero-art{position:relative;order:-1;aspect-ratio:16/10;background:#fdf5e8;overflow:hidden}
+  .hero-art{position:relative;order:-1;aspect-ratio:16/10;background:var(--art-bg);overflow:hidden}
   .hero-art img{width:100%;height:100%;object-fit:cover;object-position:center 48%}
-  .hero-art:after{
-    content:"";position:absolute;inset:auto 0 0 0;height:34%;
-    background:linear-gradient(180deg,rgba(255,250,243,0) 0%,rgba(255,251,245,.55) 62%,#fffaf3 100%);
-    pointer-events:none;
-  }
   .hero-tag{
     position:absolute;z-index:2;top:12px;left:12px;
     padding:6px 11px;border-radius:999px;
@@ -102,7 +98,7 @@
     font-size:10.5px;font-weight:850;color:#8a6a55;letter-spacing:-0.01em;
     box-shadow:0 6px 16px -12px rgba(120,84,58,.6);
   }
-  .hero-copy{padding:4px 20px 22px}
+  .hero-copy{padding:20px 20px 24px;background:linear-gradient(180deg,var(--art-bg) 0%,#fffaf2 86px,#fffcf7 100%)}
   .eyebrow{
     display:inline-flex;align-items:center;gap:7px;
     font-size:10px;font-weight:850;letter-spacing:.16em;color:#c07d8f;margin-bottom:10px;
@@ -167,7 +163,7 @@
     animation:rise .5s both;display:flex;flex-direction:column;
   }
   .chan:hover{box-shadow:var(--shadow)}
-  .chan.open{box-shadow:var(--shadow);background:linear-gradient(180deg,#fffdfa,#fffaf4)}
+  .chan.open{box-shadow:var(--shadow);background:linear-gradient(180deg,#fffdfa,#fffaf4);order:-1}
   .chan-head{display:flex;align-items:center;gap:9px;margin-bottom:10px}
   .chan-ico{
     width:34px;height:34px;flex:none;border-radius:11px;display:grid;place-items:center;
@@ -191,7 +187,7 @@
   .chan-detail{max-height:0;overflow:hidden;transition:max-height .34s cubic-bezier(.4,0,.2,1)}
   .chan-detail-inner{padding-top:13px;margin-top:12px;border-top:1px dashed var(--line)}
   .chan-detail h3{font-size:10px;font-weight:850;color:#c07d8f;letter-spacing:.06em;margin-bottom:5px}
-  .chan-detail h3+h3{margin-top:12px}
+  .chan-detail ul + h3,.chan-detail h3 + h3{margin-top:13px}
   .chan-detail ul{margin:0;padding:0;list-style:none}
   .chan-detail li{position:relative;padding-left:12px;font-size:12px;line-height:1.65;color:var(--ink-2);letter-spacing:-0.02em}
   .chan-detail li+li{margin-top:2px}
@@ -302,11 +298,13 @@
   }
   @media (min-width:900px){
     .topbar{padding:10px 2px 22px}
-    .hero{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}
-    .hero-art{order:0;aspect-ratio:auto;min-height:352px}
+    .hero{grid-template-columns:minmax(0,1.06fr) minmax(0,1fr)}
+    .hero-art{order:0;aspect-ratio:auto;min-height:360px}
     .hero-art img{object-position:center 46%}
-    .hero-art:after{background:linear-gradient(90deg,rgba(255,251,245,.85) 0%,rgba(255,251,245,0) 26%)}
-    .hero-copy{padding:40px 34px 36px 38px;display:flex;flex-direction:column;justify-content:center}
+    .hero-copy{
+      padding:40px 34px 36px 40px;display:flex;flex-direction:column;justify-content:center;
+      background:linear-gradient(90deg,var(--art-bg) 0%,#fffbf4 120px,#fffcf7 62%,#fffbf4 100%);
+    }
     .hero-title{font-size:33px;line-height:1.32}
     .hero-brief{font-size:13.5px}
     .stats{margin-bottom:30px}
@@ -314,6 +312,7 @@
   @media (min-width:1040px){
     .channels{grid-template-columns:repeat(4,1fr)}
     .chan.open{grid-column:1 / -1}
+    .channels:has(.chan.open){grid-template-columns:repeat(3,1fr)}
   }
   @media (prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important}
@@ -596,6 +595,7 @@ document.querySelectorAll(".chan").forEach(card => {
     btn.setAttribute("aria-expanded", String(open));
     btn.querySelector("span").textContent = open ? "접기" : "자세히 보기";
     panel.style.maxHeight = open ? (panel.scrollHeight + 40) + "px" : "0px";
+    panel.setAttribute("aria-hidden", String(!open));
     if (open) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
   });
 });
