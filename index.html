@@ -2,264 +2,318 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>나두AI 비서실 · NADOOAI Office</title>
 <meta name="description" content="나두AI 비서실 채널 현황판 — 네이버 블로그·티스토리·스레드·당근 진행 상황과 오늘 할 일.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="나두AI 비서실">
-<meta name="theme-color" content="#fbf5ee">
+<meta name="theme-color" content="#faf4ec">
 <meta name="format-detection" content="telephone=no">
-<link rel="icon" href="assets/chaltteok-office.png">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
   :root{
-    --bg:#fbf5ee;
+    --bg:#faf4ec;
     --card:#fffdfa;
-    --ink:#3a2c26;
-    --ink-soft:#6d594e;
-    --muted:#8d796b;
-    --line:#f1e3d6;
-    --pink:#f6b3c3;
-    --pink-2:#e2819b;
+    --ink:#372a24;
+    --ink-2:#5d4a40;
+    --muted:#97826f;
+    --line:#f0e2d5;
+    --pink:#f7b6c5;
+    --pink-deep:#c85b76;
     --pink-soft:#fdeef2;
-    --sage:#8fae94;
+    --sage:#8faf94;
     --sage-soft:#eef4ee;
-    --gold:#d79a52;
-    --gold-soft:#fbf0e0;
-    --lilac:#a99bd0;
-    --lilac-soft:#f1eefa;
-    --shadow:0 10px 28px rgba(122,84,64,.09);
-    --shadow-sm:0 4px 14px rgba(122,84,64,.07);
-    --r:20px;
+    --gold:#d5983f;
+    --gold-soft:#fbf0dd;
+    --lilac:#a294cf;
+    --lilac-soft:#f2eefa;
+    --shadow:0 24px 50px -30px rgba(120,84,58,.55), 0 2px 8px rgba(120,84,58,.04);
+    --shadow-sm:0 12px 26px -20px rgba(120,84,58,.55), 0 1px 3px rgba(120,84,58,.04);
+    --r-xl:28px; --r-lg:22px; --r:18px; --r-sm:12px;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0}
   body{
     background:
-      radial-gradient(900px 420px at 8% -8%, #ffe9ef 0%, rgba(255,233,239,0) 62%),
-      radial-gradient(760px 380px at 108% 4%, #fdf1df 0%, rgba(253,241,223,0) 60%),
+      radial-gradient(1100px 560px at -8% -12%, #ffe8ee 0%, rgba(255,232,238,0) 60%),
+      radial-gradient(980px 520px at 108% -8%, #fdf0da 0%, rgba(253,240,218,0) 62%),
       var(--bg);
     color:var(--ink);
     font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
-    font-size:15px;
-    line-height:1.55;
+    font-size:15px;line-height:1.55;
     -webkit-font-smoothing:antialiased;
-    letter-spacing:-0.01em;
-    word-break:keep-all;
-    overflow-wrap:break-word;
+    letter-spacing:-0.012em;
+    word-break:keep-all;overflow-wrap:break-word;
+    min-height:100vh;
   }
   img{display:block;max-width:100%}
   button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
-  h2{margin:0}
-  .app{max-width:560px;margin:0 auto;padding:0 18px calc(96px + env(safe-area-inset-bottom))}
+  h2,h3,p{margin:0}
+  .shell{max-width:1100px;margin:0 auto;padding:20px 18px calc(112px + env(safe-area-inset-bottom))}
 
-  /* ---------- header ---------- */
-  .topbar{display:flex;align-items:center;gap:12px;padding:22px 2px 18px}
+  /* ================= topbar ================= */
+  .topbar{display:flex;align-items:center;gap:11px;padding:6px 2px 18px}
   .avatar{
     width:44px;height:44px;border-radius:14px;overflow:hidden;flex:none;
-    box-shadow:0 6px 16px rgba(226,129,155,.28);border:1.5px solid #fff;background:#fff;
+    box-shadow:0 8px 18px -10px rgba(200,91,118,.7);border:1.5px solid #fff;background:#fff;
   }
   .avatar img{width:100%;height:100%;object-fit:cover}
   .brand{flex:1;min-width:0}
-  .brand h1{margin:0;font-size:19px;font-weight:800;letter-spacing:-0.03em;line-height:1.2}
-  .brand p{margin:3px 0 0;font-size:10.5px;font-weight:700;letter-spacing:.16em;color:var(--muted)}
+  .brand h1{margin:0;font-size:18px;font-weight:850;letter-spacing:-0.035em;line-height:1.2}
+  .brand p{margin:2px 0 0;font-size:9.5px;font-weight:800;letter-spacing:.2em;color:var(--muted)}
   .live{
     display:inline-flex;align-items:center;gap:6px;flex:none;
-    padding:7px 11px;border-radius:999px;
-    background:#fff;box-shadow:var(--shadow-sm);
-    font-size:11px;font-weight:800;color:var(--ink-soft);letter-spacing:-0.01em;
-    border:1px solid #fff;
+    padding:7px 11px;border-radius:999px;background:#fffffe;
+    box-shadow:var(--shadow-sm);border:1px solid #fff;
+    font-size:10.5px;font-weight:850;color:var(--ink-2);letter-spacing:-0.01em;
   }
-  .live .pulse{width:7px;height:7px;border-radius:50%;background:#e8617f;box-shadow:0 0 0 0 rgba(232,97,127,.55);animation:pulse 2.4s infinite}
+  .live .pulse{width:6px;height:6px;border-radius:50%;background:#e3667f;box-shadow:0 0 0 0 rgba(227,102,127,.55);animation:pulse 2.6s infinite}
   @keyframes pulse{
-    0%{box-shadow:0 0 0 0 rgba(232,97,127,.5)}
-    70%{box-shadow:0 0 0 7px rgba(232,97,127,0)}
-    100%{box-shadow:0 0 0 0 rgba(232,97,127,0)}
+    0%{box-shadow:0 0 0 0 rgba(227,102,127,.5)}
+    70%{box-shadow:0 0 0 7px rgba(227,102,127,0)}
+    100%{box-shadow:0 0 0 0 rgba(227,102,127,0)}
   }
 
-  /* ---------- hero ---------- */
+  /* ================= hero ================= */
   .hero{
-    position:relative;margin:0 0 18px;border-radius:24px;overflow:hidden;
-    box-shadow:var(--shadow);background:#f3e6dc;aspect-ratio:16/10;
+    position:relative;display:grid;grid-template-columns:1fr;overflow:hidden;
+    margin:0 0 18px;border-radius:var(--r-xl);
+    background:linear-gradient(158deg,#fffdf9 0%,#fff9f2 52%,#fcf3e7 100%);
+    border:1px solid rgba(255,255,255,.95);
+    box-shadow:var(--shadow);
   }
-  .hero img{width:100%;height:100%;object-fit:cover}
-  .hero:after{
-    content:"";position:absolute;inset:0;
-    background:linear-gradient(180deg,rgba(70,40,30,0) 38%,rgba(70,40,30,.34) 100%);
+  .hero-art{position:relative;order:-1;aspect-ratio:16/10;background:#fdf5e8;overflow:hidden}
+  .hero-art img{width:100%;height:100%;object-fit:cover;object-position:center 48%}
+  .hero-art:after{
+    content:"";position:absolute;inset:auto 0 0 0;height:34%;
+    background:linear-gradient(180deg,rgba(255,250,243,0) 0%,rgba(255,251,245,.55) 62%,#fffaf3 100%);
     pointer-events:none;
   }
-  .bubble{
-    position:absolute;z-index:2;left:12px;bottom:12px;right:auto;max-width:min(88%,330px);
-    padding:11px 14px;border-radius:16px 16px 16px 5px;
-    background:rgba(255,253,250,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-    box-shadow:0 8px 20px rgba(60,35,25,.16);
-    font-size:13px;font-weight:700;line-height:1.45;color:var(--ink);letter-spacing:-0.02em;
-  }
-  .bubble .who{display:block;font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--pink-2);margin-bottom:2px}
   .hero-tag{
     position:absolute;z-index:2;top:12px;left:12px;
-    padding:5px 10px;border-radius:999px;background:rgba(255,253,250,.85);backdrop-filter:blur(6px);
-    font-size:10.5px;font-weight:800;color:#7a5a48;letter-spacing:-0.01em;
+    padding:6px 11px;border-radius:999px;
+    background:rgba(255,253,249,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,.9);
+    font-size:10.5px;font-weight:850;color:#8a6a55;letter-spacing:-0.01em;
+    box-shadow:0 6px 16px -12px rgba(120,84,58,.6);
   }
+  .hero-copy{padding:4px 20px 22px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:10px;font-weight:850;letter-spacing:.16em;color:#c07d8f;margin-bottom:10px;
+  }
+  .eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--pink);display:block}
+  .hero-title{
+    font-size:26px;font-weight:850;line-height:1.34;letter-spacing:-0.045em;color:var(--ink);
+    margin:0 0 10px;
+  }
+  .hero-title em{
+    font-style:normal;color:var(--pink-deep);
+    background:linear-gradient(180deg,rgba(255,255,255,0) 64%,rgba(247,182,197,.5) 64%,rgba(247,182,197,.5) 92%,rgba(255,255,255,0) 92%);
+    -webkit-box-decoration-break:clone;box-decoration-break:clone;
+    border-radius:4px;
+  }
+  .hero-brief{font-size:13px;line-height:1.72;font-weight:650;color:var(--ink-2);letter-spacing:-0.02em;max-width:36ch}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:7px 12px;border-radius:999px;background:#fff;
+    border:1px solid #f6e8da;box-shadow:0 6px 16px -14px rgba(120,84,58,.7);
+    font-size:11.5px;font-weight:850;color:var(--ink-2);letter-spacing:-0.02em;
+  }
+  .chip i{width:6px;height:6px;border-radius:50%;display:block;flex:none}
 
-  /* ---------- stats ---------- */
-  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:22px}
+  /* ================= stats ================= */
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:26px}
   .stat{
-    background:var(--card);border-radius:16px;padding:13px 14px 12px;
-    box-shadow:var(--shadow-sm);border:1px solid rgba(255,255,255,.9);
-    position:relative;overflow:hidden;display:flex;flex-direction:column;
+    position:relative;display:flex;flex-direction:column;
+    background:var(--card);border-radius:var(--r);padding:14px 15px 13px;
+    border:1px solid rgba(255,255,255,.95);box-shadow:var(--shadow-sm);
+    transition:transform .25s ease,box-shadow .25s ease;
   }
-  .stat:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent,var(--pink))}
-  .stat .v{display:flex;align-items:baseline;gap:2px;font-weight:850;letter-spacing:-0.04em;line-height:1.05}
-  .stat .v b{font-size:26px}
-  .stat .v span{font-size:12px;font-weight:800;color:var(--ink-soft)}
-  .stat .k{margin-top:auto;padding-top:5px;font-size:11px;font-weight:700;color:var(--muted);letter-spacing:-0.01em;word-break:keep-all}
-  .t-pink{--accent:var(--pink)}
-  .t-sage{--accent:var(--sage)}
-  .t-gold{--accent:var(--gold)}
-  .t-lilac{--accent:var(--lilac)}
+  .stat:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+  .stat-ico{
+    width:26px;height:26px;border-radius:9px;display:grid;place-items:center;
+    font-size:13px;line-height:1;background:var(--tint);margin-bottom:10px;
+  }
+  .stat .v{display:flex;align-items:baseline;gap:3px;font-weight:850;letter-spacing:-0.05em;line-height:1.05}
+  .stat .v b{font-size:25px}
+  .stat .v span{font-size:11.5px;font-weight:800;color:var(--ink-2)}
+  .stat .k{margin-top:5px;font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:-0.01em;line-height:1.45}
+  .t-pink{--tint:var(--pink-soft)}
+  .t-sage{--tint:var(--sage-soft)}
+  .t-gold{--tint:var(--gold-soft)}
+  .t-lilac{--tint:var(--lilac-soft)}
 
-  /* ---------- section ---------- */
-  .sec{display:flex;align-items:center;justify-content:space-between;margin:0 2px 11px}
-  .sec h2{font-size:14px;font-weight:850;letter-spacing:-0.03em}
-  .sec .hint{font-size:11px;font-weight:700;color:var(--muted)}
+  /* ================= section head ================= */
+  .sec{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 11px}
+  .sec h2{font-size:14px;font-weight:850;letter-spacing:-0.035em}
+  .sec .hint{
+    font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:-0.01em;
+    background:rgba(255,255,255,.75);border:1px solid #fff;border-radius:999px;padding:4px 9px;
+  }
 
-  /* ---------- channel cards ---------- */
-  .channels{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:26px;align-items:stretch}
+  /* ================= channel cards ================= */
+  .channels{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:28px;align-items:start}
   .chan{
-    background:var(--card);border-radius:18px;padding:13px 12px 11px;
-    box-shadow:var(--shadow-sm);border:1px solid rgba(255,255,255,.9);
-    transition:box-shadow .25s ease, transform .25s ease;
+    background:var(--card);border-radius:var(--r-lg);padding:14px 14px 12px;
+    border:1px solid rgba(255,255,255,.95);box-shadow:var(--shadow-sm);
+    transition:box-shadow .28s ease,transform .28s ease;
     animation:rise .5s both;display:flex;flex-direction:column;
   }
-  .chan:active{transform:scale(.995)}
-  .chan[open] , .chan.open{grid-column:1 / -1;box-shadow:var(--shadow)}
-  .chan-head{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+  .chan:hover{box-shadow:var(--shadow)}
+  .chan.open{box-shadow:var(--shadow);background:linear-gradient(180deg,#fffdfa,#fffaf4)}
+  .chan-head{display:flex;align-items:center;gap:9px;margin-bottom:10px}
   .chan-ico{
-    width:30px;height:30px;flex:none;border-radius:10px;display:grid;place-items:center;
-    font-size:15px;background:var(--tint,#fdeef2);line-height:1;
+    width:34px;height:34px;flex:none;border-radius:11px;display:grid;place-items:center;
+    font-size:16px;background:var(--tint,#fdeef2);line-height:1;
   }
-  .chan-name{min-width:0}
-  .chan-name b{display:block;font-size:12.5px;font-weight:850;letter-spacing:-0.03em;line-height:1.25}
-  .chan-name em{display:block;font-style:normal;font-size:10px;font-weight:700;color:var(--muted);margin-top:1px;letter-spacing:-0.01em}
-  .chan-status{display:flex;gap:5px;margin:0 0 9px;font-size:11.5px;font-weight:750;line-height:1.45;color:var(--ink-soft);letter-spacing:-0.02em}
-  .chan-status .dot{width:6px;height:6px;flex:none;margin-top:5px;border-radius:50%;background:var(--sage)}
+  .chan-name{min-width:0;flex:1}
+  .chan-name b{display:block;font-size:13px;font-weight:850;letter-spacing:-0.03em;line-height:1.25}
+  .chan-name em{display:block;font-style:normal;font-size:10px;font-weight:700;color:var(--muted);margin-top:2px;letter-spacing:-0.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chan-status{display:flex;gap:6px;margin:0 0 11px;font-size:12px;font-weight:700;line-height:1.5;color:var(--ink-2);letter-spacing:-0.02em}
+  .chan-status .dot{width:6px;height:6px;flex:none;margin-top:6px;border-radius:50%;background:var(--sage)}
   .chan-status .dot.wait{background:var(--gold)}
   .chan-status .dot.hold{background:var(--lilac)}
   .chan-more{
-    margin-top:auto;
-    display:flex;align-items:center;justify-content:space-between;width:100%;
-    padding:7px 9px;border-radius:10px;background:#faf3ec;color:var(--ink-soft);
-    font-size:10.5px;font-weight:800;letter-spacing:-0.02em;
+    margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;
+    padding:8px 10px;border-radius:11px;background:#faf3ea;color:#7d675a;
+    font-size:10.5px;font-weight:850;letter-spacing:-0.02em;transition:background .2s ease;
   }
-  .chan-more svg{transition:transform .25s ease}
+  .chan-more:hover{background:#f6ede2}
+  .chan-more svg{transition:transform .3s cubic-bezier(.4,0,.2,1);flex:none}
   .chan.open .chan-more svg{transform:rotate(180deg)}
-  .chan-detail{display:none;width:100%;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
-  .chan.open .chan-detail{display:block;animation:fade .3s both}
-  .chan-detail h3{margin:0 0 6px;font-size:10.5px;font-weight:850;color:var(--pink-2);letter-spacing:.02em}
-  .chan-detail h3+h3{margin-top:13px}
+  .chan-detail{max-height:0;overflow:hidden;transition:max-height .34s cubic-bezier(.4,0,.2,1)}
+  .chan-detail-inner{padding-top:13px;margin-top:12px;border-top:1px dashed var(--line)}
+  .chan-detail h3{font-size:10px;font-weight:850;color:#c07d8f;letter-spacing:.06em;margin-bottom:5px}
+  .chan-detail h3+h3{margin-top:12px}
   .chan-detail ul{margin:0;padding:0;list-style:none}
-  .chan-detail li{position:relative;padding-left:13px;font-size:12px;line-height:1.62;color:var(--ink-soft);letter-spacing:-0.02em}
+  .chan-detail li{position:relative;padding-left:12px;font-size:12px;line-height:1.65;color:var(--ink-2);letter-spacing:-0.02em}
+  .chan-detail li+li{margin-top:2px}
   .chan-detail li:before{content:"";position:absolute;left:2px;top:8px;width:4px;height:4px;border-radius:50%;background:var(--pink)}
   .chan-detail li b{color:var(--ink);font-weight:800}
-  .chan-detail .kv{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-  .chan-detail .kv span{font-size:10.5px;font-weight:800;color:var(--ink-soft);background:#f7efe8;border-radius:8px;padding:5px 8px}
+  .chan-detail .kv{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .chan-detail .kv span{font-size:10.5px;font-weight:800;color:var(--ink-2);background:#f7efe6;border-radius:8px;padding:5px 9px}
 
-  /* ---------- schedule ---------- */
-  .sched{display:flex;flex-direction:column;gap:9px;margin-bottom:24px}
+  /* ================= schedule ================= */
+  .sched{display:grid;grid-template-columns:1fr;gap:9px;margin-bottom:26px}
   .ev{
-    display:flex;gap:12px;background:var(--card);border-radius:16px;padding:13px 14px;
-    box-shadow:var(--shadow-sm);border:1px solid rgba(255,255,255,.9);position:relative;
+    display:flex;gap:12px;background:var(--card);border-radius:var(--r);padding:13px 15px;
+    box-shadow:var(--shadow-sm);border:1px solid rgba(255,255,255,.95);position:relative;
+    transition:transform .25s ease,box-shadow .25s ease;
   }
-  .ev.today{background:linear-gradient(180deg,#fff7f9,#fffdfa);border-color:#fbdde5}
-  .ev-date{
-    flex:none;width:52px;text-align:center;padding-top:1px;
-  }
-  .ev-date b{display:block;font-size:15px;font-weight:850;letter-spacing:-0.04em;line-height:1.1;color:var(--ink)}
-  .ev-date em{display:block;font-style:normal;font-size:9.5px;font-weight:800;color:var(--muted);margin-top:3px;letter-spacing:0}
+  .ev:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+  .ev.today{background:linear-gradient(180deg,#fff6f9,#fffdfa);border-color:#fbdfe7}
+  .ev-date{flex:none;width:50px;text-align:center;padding-top:1px}
+  .ev-date b{display:block;font-size:14px;font-weight:850;letter-spacing:-0.04em;line-height:1.15;color:var(--ink)}
+  .ev-date em{display:block;font-style:normal;font-size:9.5px;font-weight:800;color:var(--muted);margin-top:3px}
   .ev-body{min-width:0;flex:1}
-  .ev-body p{margin:0;font-size:13px;font-weight:750;line-height:1.45;letter-spacing:-0.02em}
-  .ev-body small{display:block;margin-top:3px;font-size:11px;color:var(--muted);font-weight:600;letter-spacing:-0.01em}
+  .ev-body p{font-size:12.5px;font-weight:800;line-height:1.45;letter-spacing:-0.025em}
+  .ev-body small{display:block;margin-top:3px;font-size:10.5px;color:var(--muted);font-weight:650;letter-spacing:-0.01em;line-height:1.45}
   .ev-badge{
-    flex:none;align-self:flex-start;font-size:9.5px;font-weight:850;letter-spacing:0;
-    padding:4px 7px;border-radius:7px;background:#f4ece5;color:var(--ink-soft);white-space:nowrap;
+    flex:none;align-self:flex-start;font-size:9.5px;font-weight:850;
+    padding:4px 7px;border-radius:7px;background:#f4ece3;color:#7d675a;white-space:nowrap;
   }
-  .ev-badge.hot{background:#fde3ea;color:#c9466a}
+  .ev-badge.hot{background:#fde3ea;color:#bf4361}
   .ev-badge.soon{background:var(--gold-soft);color:#a9722a}
 
-  /* ---------- checklist ---------- */
+  /* ================= checklist ================= */
   .check-intro{
-    background:linear-gradient(160deg,#fff6f8,#fdf6ee);border-radius:18px;padding:15px 16px;margin-bottom:14px;
-    box-shadow:var(--shadow-sm);border:1px solid #fff;
+    background:linear-gradient(155deg,#fff6f9,#fdf7ee);border-radius:var(--r-lg);padding:16px;
+    margin-bottom:14px;box-shadow:var(--shadow-sm);border:1px solid #fff;
   }
-  .check-intro p{margin:0 0 10px;font-size:12.5px;font-weight:700;color:var(--ink-soft);letter-spacing:-0.02em}
-  .bar{height:7px;border-radius:99px;background:#f0e2d8;overflow:hidden}
-  .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--pink),var(--pink-2));transition:width .35s ease}
-  .bar-row{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;font-weight:800;color:var(--muted);margin-top:7px}
-  .list{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+  .check-intro p{font-size:12.5px;font-weight:700;color:var(--ink-2);letter-spacing:-0.02em;margin-bottom:11px}
+  .bar{height:7px;border-radius:99px;background:#f1e3d7;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--pink),#e0899f);transition:width .4s ease}
+  .bar-row{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;font-weight:850;color:var(--muted);margin-top:8px}
+  .list{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:14px}
   .task{
-    display:flex;align-items:flex-start;gap:11px;background:var(--card);border-radius:15px;padding:13px 14px;
-    box-shadow:var(--shadow-sm);border:1px solid rgba(255,255,255,.9);cursor:pointer;
-    transition:background .2s ease,opacity .2s ease;
+    display:flex;align-items:flex-start;gap:11px;background:var(--card);border-radius:var(--r);
+    padding:13px 15px;box-shadow:var(--shadow-sm);border:1px solid rgba(255,255,255,.95);
+    cursor:pointer;transition:background .2s ease,transform .2s ease;
   }
+  .task:hover{transform:translateY(-1px)}
   .task .box{
-    flex:none;width:21px;height:21px;margin-top:1px;border-radius:7px;border:1.8px solid #e7d3c6;background:#fff;
+    flex:none;width:22px;height:22px;margin-top:1px;border-radius:8px;border:1.8px solid #e6d2c4;background:#fff;
     display:grid;place-items:center;transition:all .2s ease;
   }
   .task .box svg{opacity:0;transform:scale(.6);transition:all .2s ease}
-  .task.done .box{background:var(--pink-2);border-color:var(--pink-2)}
+  .task.done{background:#fdf8f3}
+  .task.done .box{background:var(--pink-deep);border-color:var(--pink-deep)}
   .task.done .box svg{opacity:1;transform:scale(1)}
   .task .txt{min-width:0;flex:1}
-  .task .txt b{display:block;font-size:12.5px;font-weight:800;line-height:1.4;letter-spacing:-0.02em}
-  .task .txt small{display:block;font-size:10.5px;color:var(--muted);font-weight:600;margin-top:2px;line-height:1.4}
-  .task.done .txt b{color:var(--muted);text-decoration:line-through;text-decoration-color:#e1c8bb}
-  .reset{align-self:flex-start;font-size:10.5px;font-weight:800;color:var(--muted);padding:6px 0;text-decoration:underline;text-underline-offset:3px}
+  .task .txt b{display:block;font-size:12.5px;font-weight:800;line-height:1.45;letter-spacing:-0.025em}
+  .task .txt small{display:block;font-size:10.5px;color:var(--muted);font-weight:650;margin-top:3px;line-height:1.45}
+  .task.done .txt b{color:var(--muted);text-decoration:line-through;text-decoration-color:#e2c9bb}
+  .reset{align-self:flex-start;font-size:10.5px;font-weight:850;color:var(--muted);padding:6px 0;text-decoration:underline;text-underline-offset:3px}
 
-  /* ---------- footer ---------- */
-  .foot{margin:6px 2px 0;padding:14px 0 0;border-top:1px solid rgba(230,213,200,.7);font-size:10.5px;line-height:1.65;color:#a9968a;letter-spacing:-0.01em}
-  .foot b{color:#8d7a6e;font-weight:800}
-  .foot p{margin:0}
+  /* ================= footer ================= */
+  .foot{margin:8px 2px 0;padding:14px 0 0;border-top:1px solid rgba(230,213,200,.75);font-size:10.5px;line-height:1.7;color:#a8937f;letter-spacing:-0.01em}
+  .foot b{color:#8c7767;font-weight:850}
+  .foot p+p{margin-top:3px}
 
-  /* ---------- tabbar ---------- */
+  /* ================= tabbar ================= */
   .tabbar{
-    position:fixed;left:0;right:0;bottom:0;z-index:20;
-    padding:8px 14px calc(8px + env(safe-area-inset-bottom));
-    display:flex;gap:6px;justify-content:center;
-    background:rgba(252,247,241,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-    border-top:1px solid rgba(226,207,192,.55);
+    position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;
+    display:flex;gap:4px;width:min(420px,calc(100% - 26px));padding:6px;
+    border-radius:22px;background:rgba(255,253,249,.88);
+    backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,.92);
+    box-shadow:0 22px 46px -26px rgba(96,62,40,.7),0 1px 4px rgba(96,62,40,.05);
   }
   .tabbar .tab{
-    flex:1;max-width:170px;display:flex;flex-direction:column;align-items:center;gap:3px;
-    padding:7px 4px 5px;border-radius:14px;color:#a08d80;font-size:10px;font-weight:800;letter-spacing:-0.01em;
-    position:relative;transition:color .2s ease,background .2s ease;
+    flex:1;display:flex;align-items:center;justify-content:center;gap:6px;
+    padding:10px 6px;border-radius:16px;color:#9c8778;
+    font-size:11.5px;font-weight:850;letter-spacing:-0.02em;position:relative;
+    transition:color .2s ease,background .2s ease,box-shadow .2s ease;
   }
-  .tabbar .tab svg{width:21px;height:21px;stroke-width:1.9}
-  .tabbar .tab.active{color:#c4576f;background:#fff}
-  .tabbar .tab.active svg{stroke:#c4576f}
+  .tabbar .tab svg{width:18px;height:18px;stroke-width:1.9;flex:none}
+  .tabbar .tab.active{color:#bf4361;background:#fff;box-shadow:0 8px 18px -14px rgba(191,67,97,.8)}
   .tabbar .cnt{
-    position:absolute;top:2px;right:calc(50% - 27px);min-width:16px;height:16px;padding:0 4px;
-    border-radius:99px;background:var(--pink-2);color:#fff;font-size:9.5px;font-weight:850;
-    display:grid;place-items:center;letter-spacing:0;
+    min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:var(--pink-deep);color:#fff;
+    font-size:9.5px;font-weight:850;display:grid;place-items:center;letter-spacing:0;
   }
-  .tabbar .tab.active .cnt{background:#c4576f}
 
-  /* ---------- views ---------- */
+  /* ================= views ================= */
   .view{display:none}
-  .view.active{display:block;animation:fade .28s both}
+  .view.active{display:block;animation:fade .3s both}
   @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
   @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
-  .page-title{display:flex;align-items:baseline;gap:9px;margin:2px 2px 14px}
-  .page-title h2{font-size:20px;font-weight:850;letter-spacing:-0.04em}
-  .page-title span{font-size:11px;font-weight:700;color:var(--muted)}
+  .page-title{display:flex;align-items:baseline;gap:9px;margin:4px 2px 14px}
+  .page-title h2{font-size:21px;font-weight:850;letter-spacing:-0.045em}
+  .page-title span{font-size:11px;font-weight:750;color:var(--muted)}
 
-  @media (min-width:640px){
+  /* ================= desktop ================= */
+  @media (min-width:600px){
+    .shell{padding:26px 26px calc(120px + env(safe-area-inset-bottom))}
     .stats{grid-template-columns:repeat(4,1fr)}
-    .app{padding-left:0;padding-right:0}
-    .hero{aspect-ratio:16/9}
+    .channels{grid-template-columns:repeat(2,1fr)}
+    .chan.open{grid-column:1 / -1}
+    .chan.open .chan-detail-inner{max-width:780px}
+    .sched{grid-template-columns:repeat(2,1fr)}
+    .list{grid-template-columns:repeat(2,1fr)}
+    .hero-title{font-size:30px}
+  }
+  @media (min-width:900px){
+    .topbar{padding:10px 2px 22px}
+    .hero{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}
+    .hero-art{order:0;aspect-ratio:auto;min-height:352px}
+    .hero-art img{object-position:center 46%}
+    .hero-art:after{background:linear-gradient(90deg,rgba(255,251,245,.85) 0%,rgba(255,251,245,0) 26%)}
+    .hero-copy{padding:40px 34px 36px 38px;display:flex;flex-direction:column;justify-content:center}
+    .hero-title{font-size:33px;line-height:1.32}
+    .hero-brief{font-size:13.5px}
+    .stats{margin-bottom:30px}
+  }
+  @media (min-width:1040px){
+    .channels{grid-template-columns:repeat(4,1fr)}
+    .chan.open{grid-column:1 / -1}
   }
   @media (prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important}
@@ -267,7 +321,7 @@
 </style>
 </head>
 <body>
-<div class="app">
+<div class="shell">
   <header class="topbar">
     <div class="avatar"><img src="assets/avatar-96.png" alt="찰떡"></div>
     <div class="brand">
@@ -280,14 +334,18 @@
   <main>
     <!-- ============ HOME ============ -->
     <section class="view active" id="view-home">
-      <figure class="hero">
-        <img src="assets/chaltteok-office.png" alt="따뜻한 나무 책상 위 노트북 앞에서 일하는 연분홍 찰떡이" width="1200" height="720" fetchpriority="high">
-        <span class="hero-tag">비서실 풍경 · 찰떡</span>
-        <figcaption class="bubble">
-          <span class="who">오늘의 한 줄</span>
-          <span id="briefing">오늘 블로그 5편 발행, 종부세 카드뉴스 대기 중!</span>
-        </figcaption>
-      </figure>
+      <section class="hero">
+        <div class="hero-art">
+          <img src="assets/chaltteok-office-3d.png" alt="따뜻한 창가 햇살이 드는 3D 미니어처 비서실에서 책상 앞에 앉아 일하는 연분홍 ㅊ 모양 찰떡" width="1400" height="876" fetchpriority="high">
+          <span class="hero-tag">비서실 풍경 · 찰떡</span>
+        </div>
+        <div class="hero-copy">
+          <p class="eyebrow"><i></i><span id="todayLabel">MONDAY · 11/30</span></p>
+          <h2 class="hero-title">대표님,<br><em>오늘도 제가 챙겨둘게요</em></h2>
+          <p class="hero-brief" id="briefing">오늘 블로그 5편 발행, 종부세 카드뉴스 대기 중!</p>
+          <div class="chips" id="chips"></div>
+        </div>
+      </section>
 
       <div class="stats" id="stats"></div>
 
@@ -298,7 +356,7 @@
       <div class="channels" id="channels"></div>
 
       <div class="sec">
-        <h2>다가오는 주요 일정 · 마감</h2>
+        <h2>다가오는 일정 · 마감</h2>
         <span class="hint" id="schedHint"></span>
       </div>
       <div class="sched" id="sched-home"></div>
@@ -322,7 +380,7 @@
 
     <!-- ============ CHECK ============ -->
     <section class="view" id="view-check">
-      <div class="page-title"><h2>오늘 체크</h2><span id="todayLabel">11/30 월요일</span></div>
+      <div class="page-title"><h2>오늘 체크</h2><span id="checkDate">11/30 월요일</span></div>
       <div class="check-intro">
         <p>손으로 하나씩 지워 보세요. 체크 상태는 이 기기에 저장됩니다.</p>
         <div class="bar"><i id="progressBar"></i></div>
@@ -354,9 +412,11 @@
 <script>
 /* ============================================================
    나두AI 비서실 — 데이터 스냅샷
-   갱신할 때는 이 DATA 객체만 고치면 화면 전체가 바뀝니다.
+   갱신할 때는 아래 AUTO-UPDATE 블록 안의 DATA 객체만 고치면
+   화면 전체(히어로 칩 · 통계 · 채널 · 일정 · 체크리스트)가 바뀝니다.
    공개 페이지이므로 고객 개인정보·연락처·매출·계정 정보는 넣지 마세요.
    ============================================================ */
+// === AUTO-UPDATE DATA START ===
 const DATA = {
   live: "2026.11.30",
   updated: "2026.11.30 18:45",
@@ -448,22 +508,49 @@ const DATA = {
     { id: "danggeun-post",     t: "당근 소식 초안 확인 후 게시", s: "오늘 07:00 초안" }
   ]
 };
+// === AUTO-UPDATE DATA END ===
 
-/* ---------------- render ---------------- */
+/* ---------------- helpers ---------------- */
 const $ = (s) => document.querySelector(s);
-const esc = (s) => s; // 내부 데이터만 사용
+const WD_EN = ["SUNDAY","MONDAY","TUESDAY","WEDNESDAY","THURSDAY","FRIDAY","SATURDAY"];
+const WD_KO = ["일","월","화","수","목","금","토"];
+function parseLive(s){
+  const m = /^(\d{4})\.(\d{2})\.(\d{2})$/.exec(String(s || "").trim());
+  if (!m) return null;
+  const dt = new Date(+m[1], +m[2] - 1, +m[3]);
+  return { y: +m[1], m: +m[2], d: +m[3], dow: dt.getDay() };
+}
+const LIVE = parseLive(DATA.live);
+const dayEn = LIVE ? `${WD_EN[LIVE.dow]} · ${LIVE.m}/${LIVE.d}` : DATA.live;
+const dayKo = LIVE ? `${LIVE.m}/${LIVE.d} ${WD_KO[LIVE.dow]}요일` : "";
 
+/* ---------------- header / hero ---------------- */
 $("#liveDate").textContent = "LIVE · " + DATA.live;
 $("#briefing").textContent = DATA.briefing;
+$("#todayLabel").textContent = dayEn;
+$("#checkDate").textContent = dayKo;
 
-$("#stats").innerHTML = DATA.stats.map(s => `
+/* 히어로 칩 — stats[0]=가동 채널, [1]=오늘 발행, [2]=임시저장 */
+const s0 = DATA.stats[0] || {}, s1 = DATA.stats[1] || {}, s2 = DATA.stats[2] || {};
+$("#chips").innerHTML = [
+  { c: "var(--sage)",  t: `가동 ${s0.v || 0}채널` },
+  { c: "var(--pink)",  t: `오늘 발행 ${s1.v || 0}편` },
+  { c: "var(--gold)",  t: `임시저장 ${s2.v || 0}건` }
+].map(x => `<span class="chip"><i style="background:${x.c}"></i>${x.t}</span>`).join("");
+
+/* ---------------- stats ---------------- */
+const STAT_ICONS = ["📡", "✍️", "🗂️", "💬"];
+$("#stats").innerHTML = DATA.stats.map((s, i) => `
   <div class="stat ${s.tone}">
+    <span class="stat-ico">${STAT_ICONS[i] || "•"}</span>
     <div class="v"><b>${s.v}</b><span>${s.u}</span></div>
     <div class="k">${s.k}</div>
   </div>`).join("");
 
+/* ---------------- channels ---------------- */
+$("#chanHint").textContent = `${DATA.channels.length}채널 가동`;
 $("#channels").innerHTML = DATA.channels.map((c, i) => `
-  <article class="chan" data-id="${c.id}" style="animation-delay:${i * 60}ms">
+  <article class="chan" data-id="${c.id}" style="animation-delay:${i * 55}ms">
     <div class="chan-head">
       <span class="chan-ico" style="--tint:${c.tint}">${c.ico}</span>
       <div class="chan-name"><b>${c.name}</b><em>${c.handle}</em></div>
@@ -474,11 +561,14 @@ $("#channels").innerHTML = DATA.channels.map((c, i) => `
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
     </button>
     <div class="chan-detail" id="d-${c.id}">
-      ${c.detail.map(b => `<h3>${b.h}</h3><ul>${b.li.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`).join("")}
-      <div class="kv">${c.kv.map(k => `<span>${k}</span>`).join("")}</div>
+      <div class="chan-detail-inner">
+        ${c.detail.map(b => `<h3>${b.h}</h3><ul>${b.li.map(x => `<li>${x}</li>`).join("")}</ul>`).join("")}
+        <div class="kv">${c.kv.map(k => `<span>${k}</span>`).join("")}</div>
+      </div>
     </div>
   </article>`).join("");
 
+/* ---------------- schedule ---------------- */
 const schedHTML = DATA.schedule.map(e => `
   <div class="ev ${e.today ? "today" : ""}">
     <div class="ev-date"><b>${e.d}</b><em>${e.w}</em></div>
@@ -490,6 +580,7 @@ $("#sched-all").innerHTML = schedHTML;
 $("#schedHint").textContent = DATA.schedule.length + "건";
 document.querySelectorAll(".foot .u").forEach(el => { el.textContent = DATA.updated; });
 
+/* ---------------- checks ---------------- */
 $("#checks").innerHTML = DATA.checks.map(c => `
   <div class="task" data-id="${c.id}" role="checkbox" aria-checked="false" tabindex="0">
     <span class="box"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg></span>
@@ -499,25 +590,32 @@ $("#checks").innerHTML = DATA.checks.map(c => `
 /* ---------------- channel accordion ---------------- */
 document.querySelectorAll(".chan").forEach(card => {
   const btn = card.querySelector(".chan-more");
+  const panel = card.querySelector(".chan-detail");
   btn.addEventListener("click", () => {
     const open = card.classList.toggle("open");
     btn.setAttribute("aria-expanded", String(open));
     btn.querySelector("span").textContent = open ? "접기" : "자세히 보기";
+    panel.style.maxHeight = open ? (panel.scrollHeight + 40) + "px" : "0px";
     if (open) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  });
+});
+window.addEventListener("resize", () => {
+  document.querySelectorAll(".chan.open .chan-detail").forEach(p => {
+    p.style.maxHeight = (p.scrollHeight + 40) + "px";
   });
 });
 
 /* ---------------- tabs ---------------- */
 const views = document.querySelectorAll(".view");
 const tabs = document.querySelectorAll(".tabbar .tab");
-function show(view) {
+function show(view){
   views.forEach(v => v.classList.toggle("active", v.id === "view-" + view));
   tabs.forEach(t => {
     const on = t.dataset.view === view;
     t.classList.toggle("active", on);
     if (on) t.setAttribute("aria-current", "page"); else t.removeAttribute("aria-current");
   });
-  window.scrollTo(0, 0);
+  window.scrollTo({ top: 0, behavior: "auto" });
   history.replaceState(null, "", view === "home" ? "#" : "#" + view);
 }
 tabs.forEach(t => t.addEventListener("click", () => show(t.dataset.view)));
@@ -526,12 +624,12 @@ if (["schedule", "check"].includes(initial)) show(initial);
 
 /* ---------------- checklist (localStorage) ---------------- */
 const KEY = "nadooai-office-checks-v1";
-function loadState() {
+function loadState(){
   try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch { return {}; }
 }
 let state = loadState();
 
-function paint() {
+function paint(){
   let done = 0;
   document.querySelectorAll(".task").forEach(el => {
     const on = !!state[el.dataset.id];
@@ -550,7 +648,7 @@ function paint() {
   badge.style.display = left ? "grid" : "none";
 }
 
-function toggle(el) {
+function toggle(el){
   const id = el.dataset.id;
   if (state[id]) delete state[id]; else state[id] = 1;
   try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {}
