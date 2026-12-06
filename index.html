@@ -593,7 +593,7 @@ $("#channels").innerHTML = DATA.channels.map((c, i) => `
       </button>
     </div>
     <p class="chan-status"><i class="dot ${c.dot}"></i><span>${c.status}</span></p>
-    <div class="chan-detail" id="d-${c.id}">
+    <div class="chan-detail" id="d-${c.id}" aria-hidden="true">
       <div class="chan-detail-inner">
         ${c.detail.map(b => `<h3>${b.h}</h3><ul>${b.li.map(x => `<li>${x}</li>`).join("")}</ul>`).join("")}
         <div class="kv">${c.kv.map(k => `<span>${k}</span>`).join("")}</div>
