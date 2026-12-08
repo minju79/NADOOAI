@@ -222,8 +222,11 @@
   .ev-badge.soon{background:#fbf3e3;color:#9c6f1f}
 
   /* ================= office card ================= */
-  .office{position:relative;margin:26px 0 0;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:#fff}
-  .office img{width:100%;height:auto;max-height:420px;object-fit:cover;object-position:center 45%}
+  .office{
+    position:relative;margin:26px 0 0;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:#fff;
+    display:flex;align-items:center;justify-content:center;padding:22px 18px;
+  }
+  .office img{width:auto;height:auto;max-width:100%;max-height:min(380px,52vh);object-fit:contain}
   .office figcaption{
     position:absolute;top:10px;left:10px;
     padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.88);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
@@ -371,8 +374,8 @@
       <div class="sched" id="sched-home"></div>
 
       <figure class="office">
-        <img src="assets/chaltteok-office-3d.png" alt="따뜻한 창가 햇살이 드는 3D 미니어처 비서실에서 책상 앞에 앉아 일하는 연분홍 ㅊ 모양 찰떡" width="1400" height="876" loading="lazy">
-        <figcaption>비서실 풍경 · 찰떡</figcaption>
+        <img src="assets/nadoo-clover-3d.jpg" alt="노란 느낌표와 함께 환하게 웃고 있는 연두색 클로버 모양 3D 캐릭터" width="1086" height="1448" loading="lazy">
+        <figcaption>비서실 마스코트 · 클로버</figcaption>
       </figure>
 
       <footer class="foot">

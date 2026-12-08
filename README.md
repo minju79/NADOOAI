@@ -31,7 +31,8 @@
 ## 파일
 
 - `index.html` — 화면 전체 (스타일·스크립트 포함, 외부 의존 없음)
-- `assets/chaltteok-office-3d.png` — 3D 아이소메트릭 비서실 히어로 이미지 (1400×876)
-- `assets/chaltteok-office.png` — 이전 히어로 이미지 (보관용)
+- `assets/nadoo-clover-3d.jpg` — 비서실 마스코트(연두색 클로버 3D 캐릭터) 히어로 이미지 (1086×1448)
+- `assets/chaltteok-office-3d.png` — 이전 히어로 이미지 (3D 아이소메트릭 비서실, 1400×876 · 보관용)
+- `assets/chaltteok-office.png` — 그 이전 히어로 이미지 (보관용)
 - `assets/icon-192.png`, `icon-512.png`, `apple-touch-icon.png` — 홈 화면 아이콘
 - `manifest.webmanifest` — PWA 설정
