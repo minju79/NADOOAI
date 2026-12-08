@@ -34,5 +34,7 @@
 - `assets/nadoo-clover-3d.jpg` — 비서실 마스코트(연두색 클로버 3D 캐릭터) 히어로 이미지 (1086×1448)
 - `assets/chaltteok-office-3d.png` — 이전 히어로 이미지 (3D 아이소메트릭 비서실, 1400×876 · 보관용)
 - `assets/chaltteok-office.png` — 그 이전 히어로 이미지 (보관용)
-- `assets/icon-192.png`, `icon-512.png`, `apple-touch-icon.png` — 홈 화면 아이콘
+- `assets/avatar-96.png` — 상단 로고(연두색 클로버 정사각 아이콘, 192×192)
+- `assets/chaltteok-avatar.png` — 브리핑 카드의 찰떡 아바타 (이전 상단 로고, 보관용)
+- `assets/icon-192.png`, `icon-512.png`, `apple-touch-icon.png` — 홈 화면·파비콘 아이콘 (클로버 로고에서 생성)
 - `manifest.webmanifest` — PWA 설정
