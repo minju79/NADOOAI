@@ -97,6 +97,23 @@
     border:1px solid var(--pink-line);font-variant-numeric:tabular-nums;
   }
 
+  /* ================= ai mates ================= */
+  .mates-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:20px 2px 9px}
+  .mates-head h2{font-size:13.5px;font-weight:800;letter-spacing:-0.035em}
+  .mates-head span{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:-0.01em}
+  .mates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:18px}
+  .mate{
+    position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;
+    padding:13px 7px 11px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+    text-decoration:none;color:inherit;min-width:0;box-shadow:var(--shadow);
+    transition:box-shadow .22s ease,transform .22s ease,border-color .22s ease;animation:rise .45s both;
+  }
+  .mate:hover,.mate:focus-visible{transform:translateY(-2px);box-shadow:var(--shadow-hover);border-color:#dedee4}
+  .mate img{width:50px;height:50px;border-radius:15px;object-fit:cover;border:1px solid var(--line-soft);flex:none}
+  .mate b{font-size:12px;font-weight:800;letter-spacing:-0.04em;line-height:1.2;white-space:nowrap}
+  .mate em{font-style:normal;font-size:9px;font-weight:700;color:var(--muted);letter-spacing:-0.01em;line-height:1.35;text-align:center}
+  .mate .go{position:absolute;top:7px;right:8px;font-size:9px;font-weight:800;color:#cbcbd3;line-height:1}
+
   /* ================= greeting ================= */
   .greet{margin:0 2px 18px}
   .eyebrow{
@@ -310,6 +327,11 @@
   /* ================= desktop ================= */
   @media (min-width:600px){
     .shell{padding:24px 24px calc(116px + env(safe-area-inset-bottom))}
+    .mates{max-width:660px}
+    .mate{flex-direction:row;justify-content:flex-start;gap:12px;padding:15px 14px;text-align:left}
+    .mate img{width:56px;height:56px;border-radius:16px}
+    .mate b{font-size:13px}
+    .mate em{font-size:10px;text-align:left}
     .greet h2{font-size:26px}
     .stats{gap:10px}
     .stat{padding:14px 15px}
@@ -336,7 +358,7 @@
       <h1>나두AI 비서실</h1>
       <p>NADOOAI OFFICE</p>
     </div>
-    <div class="live"><i class="pulse"></i><span id="liveDate">LIVE · 2026.12.06</span></div>
+    <div class="live"><i class="pulse"></i><span id="liveDate">LIVE · 2026.12.11</span></div>
   </header>
 
   <main>
@@ -345,19 +367,44 @@
       <div id="alert"></div>
 
       <div class="greet">
-        <p class="eyebrow"><i></i><span id="todayLabel">SUNDAY · 12/6</span></p>
+        <p class="eyebrow"><i></i><span id="todayLabel">FRIDAY · 12/11</span></p>
         <h2>안녕하세요, 민주님</h2>
         <p class="greet-sub" id="greetSub">오늘 확인하실 일과 채널 상황을 정리해 두었어요.</p>
+      </div>
+
+      <div class="mates-head">
+        <h2>🤖 AI 비서실 바로가기</h2>
+        <span>셋이서 나눠 맡았어요</span>
+      </div>
+      <div class="mates">
+        <a class="mate" href="https://pickle.ai" target="_blank" rel="noopener noreferrer">
+          <img src="assets/avatar-chaltteok.png" alt="찰떡 실장 — 연두색 헤드셋 캐릭터" width="400" height="400" loading="eager">
+          <b>찰떡 실장</b>
+          <em>피클 · 실무/접수</em>
+          <span class="go" aria-hidden="true">↗</span>
+        </a>
+        <a class="mate" href="https://www.meta.ai/" target="_blank" rel="noopener noreferrer">
+          <img src="assets/avatar-muse.png" alt="뮤즈 대리 — 코랄색 카메라 캐릭터" width="400" height="400" loading="lazy">
+          <b>뮤즈 대리</b>
+          <em>메타 · 소셜/영감</em>
+          <span class="go" aria-hidden="true">↗</span>
+        </a>
+        <a class="mate" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">
+          <img src="assets/avatar-dots.png" alt="도츠 팀장 — 주황색 집 모양 캐릭터" width="400" height="400" loading="lazy">
+          <b>도츠 팀장</b>
+          <em>ChatGPT · 초안/정리</em>
+          <span class="go" aria-hidden="true">↗</span>
+        </a>
       </div>
 
       <div class="stats" id="stats"></div>
 
       <div class="brief">
         <div class="brief-head">
-          <span class="brief-avatar"><img src="assets/chaltteok-avatar.png" alt=""></span>
+          <span class="brief-avatar"><img src="assets/avatar-chaltteok.png" alt=""></span>
           <div><b>찰떡 브리핑</b><em>오늘의 한 줄</em></div>
         </div>
-        <p id="briefing">오늘 블로그 5편 발행, 종부세 카드뉴스 대기 중!</p>
+        <p id="briefing">오늘 글감 3선 전달 · 보험 청구 2건 진행 · 17:00 주간 노트북LM 정리팩</p>
         <div class="chips" id="chips"></div>
       </div>
 
@@ -379,7 +426,7 @@
       </figure>
 
       <footer class="foot">
-        <p><b>기준 <span class="u">2026.12.06 06:57</span></b> · 찰떡이 정리한 스냅샷입니다.</p>
+        <p><b>기준 <span class="u">2026.12.11 16:30</span></b> · 찰떡이 정리한 스냅샷입니다.</p>
         <p>공개 페이지입니다. 고객 개인정보·연락처·매출·계정 정보는 싣지 않습니다.</p>
       </footer>
     </section>
@@ -389,12 +436,12 @@
       <div class="page-title"><h2>일정</h2><span>마감과 약속</span></div>
       <div class="sched" id="sched-all"></div>
       <div class="note-card">일정이 다가오면 아침 7시 브리핑에서 다시 짚어 드립니다. 급한 마감은 홈 화면에서 먼저 보여 드려요.</div>
-      <footer class="foot"><p><b>기준 <span class="u">2026.12.06 06:57</span></b> · 일정은 바뀔 수 있어요. 확정되면 알려 주세요.</p></footer>
+      <footer class="foot"><p><b>기준 <span class="u">2026.12.11 16:30</span></b> · 일정은 바뀔 수 있어요. 확정되면 알려 주세요.</p></footer>
     </section>
 
     <!-- ============ CHECK ============ -->
     <section class="view" id="view-check">
-      <div class="page-title"><h2>오늘 체크</h2><span id="checkDate">12/6 일요일</span></div>
+      <div class="page-title"><h2>오늘 체크</h2><span id="checkDate">12/11 금요일</span></div>
       <div class="progress-card">
         <p>손으로 하나씩 지워 보세요. 체크 상태는 이 기기에 저장됩니다.</p>
         <div class="bar"><i id="progressBar"></i></div>
@@ -432,92 +479,102 @@
    ============================================================ */
 // === AUTO-UPDATE DATA START ===
 const DATA = {
-  live: "2026.12.06",
-  updated: "2026.12.06 06:57",
-  todayVerb: "임시저장",
-  briefing: "오늘 아침 네이버 2편(광주 군공항 무안 이전 1조 지원 합의 · AI 에이전트 마켓플레이스)과 티스토리 1편(다가구 vs 다세대 양도세 비과세 차이)을 임시저장했습니다. 발행은 대표님 확인 후!",
+  live: "2026.12.11",
+  updated: "2026.12.11 16:30",
+  todayVerb: "글감",
+  briefing: "오늘 07:00 네이버 2편·티스토리 1편 글감과 당근·스레드 초안을 전달했습니다. 보험은 흥국화재 실손 접수 완료, 한화생명 입원일당 2건 중 신가병원(질병) 건이 서류 제출까지 진행됐어요. 17:00에 이번 주 광주 개발 노트북LM 정리팩이 처음 돌아갑니다.",
   stats: [
-    { v: "4",  u: "채널",  k: "가동 중",                       tone: "t-pink"  },
-    { v: "3",  u: "편",    k: "오늘 임시저장 (네이버 2 · 티스토리 1)", tone: "t-sage"  },
-    { v: "16", u: "건",    k: "임시저장 · 네이버 14 + 티스토리 2", tone: "t-gold"  },
-    { v: "D-1", u: "12/07", k: "티스토리 애드센스 재심사",        tone: "t-lilac" }
+    { v: "4",  u: "채널", k: "가동 중", chip: "가동 4채널" },
+    { v: "3",  u: "편",   k: "오늘 글감 (네이버 2 · 티스토리 1)", chip: "오늘 글감 3편" },
+    { v: "2",  u: "건",   k: "보험 청구 (흥국 실손 · 한화 입원일당)", chip: "청구 진행 2건" },
+    { v: "대기", u: "",   k: "티스토리 애드센스 재심사", sub: "12/09 재신청 · 구글 심사 결과 메일 대기" },
+    { v: "D-2", u: "12/13", k: "Canva Pro 종료 예정", sub: "12/13 마감 · 결제 실패로 종료 예정" }
   ],
   channels: [
     {
       id: "naver", ico: "📝", tint: "#eef5ef", name: "네이버 블로그", handle: "nadoo-ai",
-      status: "오늘 2편 임시저장 · 임시저장 14건", dot: "wait",
-      kv: ["오늘 2편", "임시저장 14건", "발행은 대표 확인 후"],
+      status: "12/10 광천터미널 글 발행 · 오늘 글감 3선 대기", dot: "wait",
+      kv: ["12/10 21:22 발행", "새 댓글 0건", "오늘 글감 3편"],
       detail: [
-        { h: "오늘 임시저장한 2편", li: [
-          "<b>광주 군공항 무안 이전 1조 지원 합의</b> — 12/2 공동합의문·기부대양여 차액 6,400억·12/7 연내 주민투표 발의 시한 변수·반도체 2030 양산",
-          "<b>AI 에이전트 마켓플레이스 열렸다</b> — 과기정통부·NIA 12/4 개시, AI 빌더·12종 MCP·12/15 모두의 AI 연계",
+        { h: "오늘 받은 글감", li: [
+          "<b>첨단3지구~장성역 철도 연결 추진</b> — 광주신산업선 44.7km·1조 9,000억, 제5차 국가철도망 공청회 반영",
+          "<b>중기부 「국가창업시대 Plus 추진전략」</b> — 1인 AI 창업가(솔로프러너) 지원 신설, 모두의 창업 연 2만 명"
         ]},
-        { h: "발행 전 확인할 것", li: [
-          "두 편 모두 <b>임시저장 상태</b> (미저장 작성중 글 1건도 별도 백업·보존)",
-          "대표 썸네일('작게'+가운데+대표), 하단 배너·장소 카드·해시태그 반영",
-          "카테고리는 발행 화면에서 <b>광주 개발정보</b> · <b>AI 실무</b> 선택"
+        { h: "최근 발행", li: [
+          "<b>12/10 21:22 광천터미널 복합개발</b> — 공공기여 1,497억 협약과 이사회 확정 공시 교차검증",
+          "1:1 썸네일 · 24pt 소제목 · 하단 배너 · 지도 카드 · 해시태그 8개 반영"
+        ]},
+        { h: "발행 전 확인", li: [
+          "카테고리 <b>광주 개발정보</b> · <b>AI 실무</b> 선택",
+          "초안은 챗GPT·Gems에서 다듬어 임시저장 후 발행"
         ]}
       ]
     },
     {
       id: "tistory", ico: "🎨", tint: "#fbf0e2", name: "티스토리", handle: "realtaxnote",
-      status: "오늘 1편 임시저장 · 임시저장 2건", dot: "wait",
-      kv: ["임시저장 2건", "카카오 로그인 정상", "본문 2,175자"],
+      status: "애드센스 재심사 결과 대기 · 오늘 글감 1편", dot: "wait",
+      kv: ["12/09 재신청", "심사 결과 대기", "관리페이지 로딩 지연"],
       detail: [
-        { h: "오늘 임시저장한 1편", li: [
-          "<b>다가구주택 vs 다세대주택 양도세 비과세 차이</b> — 옥탑방·1층 상가 무단 주거용으로 다주택 전환(조심 2024중5213·2025서1591·2025인2266)",
-          "겸용주택 12억 초과 규정·매도 전 체크리스트, 카테고리 [팔 때] 양도세 폭탄 피하는 출구전략"
+        { h: "오늘 받은 글감", li: [
+          "<b>등록임대사업자 세제혜택 축소</b> — 내후년 시행, LH 감정평가액 90% 공공매입 논란, 12월 추가 전월세 대책 예고"
         ]},
-        { h: "재신청 D-1", li: [
-          "12/7(월) 09:30 티스토리 애드센스 재신청 자동 실행 대기"
-        ]}
-      ]
-    },
-    {
-      id: "threads", ico: "🧵", tint: "#f2effa", name: "스레드", handle: "@modenai_realty",
-      status: "프로필 정리 완료 · 첫 글 대기", dot: "hold",
-      kv: ["팔로우 10명 남음", "카드뉴스 5장 대기"],
-      detail: [
-        { h: "프로필 정리 완료", li: [
-          "이름 · 소개 3줄 · 링크 <b>litt.ly/nadooai</b> · 전체 공개 설정",
-          "프로필 팔로우 <b>10명</b> 남음"
-        ]},
-        { h: "올릴 콘텐츠", li: [
-          "<b>2026 종부세 분납·납부유예 5장 카드뉴스</b> 업로드 대기",
-          "첫 글은 카드뉴스로 시작하는 흐름"
-        ]}
-      ]
-    },
-    {
-      id: "danggeun", ico: "🥕", tint: "#fdeef2", name: "당근 비즈프로필", handle: "모든AI부동산 · 나두에이아이",
-      status: "오늘 초안 3편 준비", dot: "wait",
-      kv: ["초안 매일 07:00", "게시는 수동 확인"],
-      detail: [
-        { h: "오늘 준비된 초안", li: [
-          "[모든AI부동산] 광주 군공항 무안 이전 1조 합의와 연내 주민투표 변수",
-          "[나두에이아이] 과기정통부 'AI 에이전트 마켓플레이스' 개시",
-          "[모든AI부동산] 다가구 vs 다세대 양도세 비과세 차이"
+        { h: "애드센스", li: [
+          "12/09 재신청 후 <b>구글 심사 결과 메일</b> 대기 중",
+          "오늘 아침 관리 페이지는 로그인·로딩 지연으로 미확인"
         ]},
         { h: "다음 할 일", li: [
-          "초안 확인 후 직접 게시 (자동 발행 아님)",
-          "스레드용 반말 초안 3편도 함께 전달됨"
+          "공개 글을 계속 채우면서 결과 확인",
+          "결과 메일이 오면 바로 알려 드릴게요"
+        ]}
+      ]
+    },
+    {
+      id: "threads", ico: "🧵", tint: "#f2effa", name: "스레드", handle: "@modeunai_realty",
+      status: "오늘 새 댓글 0건 · 카드뉴스 업로드 대기", dot: "hold",
+      kv: ["12/11 09:06 기준 댓글 0", "카드뉴스 5장 대기", "링크 litt.ly/nadooai"],
+      detail: [
+        { h: "올릴 콘텐츠", li: [
+          "<b>2026 종부세 분납·납부유예 5장 카드뉴스</b> 업로드 대기",
+          "이름 · 소개 3줄 · 링크 <b>litt.ly/nadooai</b> 정리 완료"
+        ]},
+        { h: "다음 할 일", li: [
+          "첫 글은 카드뉴스로 시작",
+          "팔로우 정리 남은 분량 마무리"
+        ]}
+      ]
+    },
+    {
+      id: "danggeun", ico: "🥕", tint: "#fdeef2", name: "당근 비즈프로필 · 선생님", handle: "모든AI부동산 · 나두에이아이",
+      status: "오늘 '선생님' 소개글 확정 · 소식 초안 3편", dot: "wait",
+      kv: ["1회 2시간 5만 원", "상무지구 대면 1:1", "등록은 직접"],
+      detail: [
+        { h: "오늘 확정", li: [
+          "당근 <b>선생님 프로필</b> 소개글 — 현업 공인중개사·AI 리터러시 강사, 1회 2시간 <b>5만 원</b>·상무지구 사무실 대면 1:1",
+          "실제 등록은 대표님 손으로 (등록 여부 확인 필요)"
+        ]},
+        { h: "비즈프로필 소식", li: [
+          "07:00 초안 3편(모든AI부동산 2 · 나두에이아이 1) 확인 후 직접 게시",
+          "광고 문구보다 정보 위주로 정리"
         ]}
       ]
     }
   ],
   schedule: [
-    { d: "12/05", w: "12/5 08:18", title: "티스토리 예약 발행 (월세 세액공제)", note: "대표님이 걸어 둔 예약 1편 · 발행 결과 확인", badge: "오늘", cls: "soon", today: true },
-    { d: "12/07", w: "~12/10", title: "티스토리 애드센스 재심사", note: "공개 글 채운 뒤 신청 (제안 일정)", badge: "D-2", cls: "", today: false },
-    { d: "12/15", w: "12/15", title: "전 국민 무료 AI '모두의 AI' 정식 출시", note: "11/29 정리한 SKT·KT·카카오 3사 비교 글 참고", badge: "D-10", cls: "", today: false },
-    { d: "12/16", w: "12/16~31", title: "자동차세 2기분 납부", note: "미납 시 다음 날부터 3% 가산세", badge: "D-11", cls: "", today: false },
-    { d: "12월", w: "일정 조율 중", title: "이드로 여성 대표 4명 · AI 3시간 강의", note: "12월 중 · 교재와 실습 구성 준비", badge: "12월", cls: "", today: false }
+    { d: "12/11", w: "오늘", title: "ChatGPT 맞춤형 GPT 백업", note: "구독 12/11 종료 예정 · 맞춤 GPT 지침·대화 백업", badge: "오늘", cls: "soon", today: true },
+    { d: "12/11", w: "17:00", title: "주간 광주 개발 노트북LM 정리팩 첫 실행", note: "이번 주 개발 소식 + 단계(0~7) 정리 · 이동 중 오디오로", badge: "17:00", cls: "soon", today: true },
+    { d: "12/13", w: "12/13", title: "Canva Pro 종료 예정", note: "결제 실패 · 유지하려면 카드 변경, 아니면 원본 백업", badge: "D-2", cls: "", today: false },
+    { d: "12/15", w: "09:00", title: "한국생산성본부 사택 3건 재계약", note: "서류·수수료 조율 · 3월 만기분 선작성", badge: "D-4", cls: "", today: false },
+    { d: "12/18", w: "12/18", title: "소상공인 경영안정 바우처 마감", note: "신청 마감일 · 필요 서류 미리 확인", badge: "D-7", cls: "", today: false },
+    { d: "12/19", w: "소멸시효", title: "한화생명 2023년 입원 소멸시효", note: "2023-12-05~19 입원분 · 3년 마지막 날까지 청구", badge: "D-8", cls: "hot", today: false }
   ],
   checks: [
-    { id: "naver-publish",     t: "네이버 임시저장 2편 검토 후 발행", s: "전남광주 철도 5개 노선 · 중앙공원 1지구 소송 종결" },
-    { id: "naver-category",    t: "네이버 두 편 카테고리 지정", s: "광주 개발정보 2편" },
-    { id: "tistory-draft",     t: "티스토리 종부세 14억 편 검토 후 발행", s: "오늘 07:06 임시저장 완료 (본문 2,460자)" },
-    { id: "tistory-scheduled", t: "예약 발행 결과 확인", s: "12/5 08:18 연말정산 월세 세액공제" },
-    { id: "danggeun-post",     t: "당근 소식 초안 3편 확인 후 게시", s: "오늘 07:00 초안 · 스레드 초안 3편 포함" }
+    { id: "chatgpt-backup", t: "ChatGPT 맞춤형 GPT 백업", s: "오늘 종료 예정 · 지침·대화 저장해 두기" },
+    { id: "notebooklm",     t: "17:00 주간 노트북LM 정리팩 확인", s: "이번 주 광주 개발 소식 · 오디오로 듣기" },
+    { id: "hanwha-claim",   t: "한화생명 입원일당 2건 접수 완결 확인", s: "신가병원(질병) 서류 13장 · 새우리한방병원(상해) 재시도" },
+    { id: "adsense-result", t: "티스토리 애드센스 재심사 결과 확인", s: "12/09 재신청 · 결과 메일 대기 중" },
+    { id: "canva",          t: "Canva Pro 유지·백업 결정", s: "12/13 종료 예정 · 카드 변경 또는 원본 백업" },
+    { id: "gmarket-thumb",  t: "크몽 #815002 썸네일 3종 중 선택", s: "11:40 제작 완료 · 노션 독자 자료실 게시 확인" },
+    { id: "kpc-renew",      t: "한국생산성본부 사택 3건 재계약 서류 회신", s: "12/15 09:00 · 수수료·일정 조율" }
   ]
 };
 // === AUTO-UPDATE DATA END ===
@@ -563,7 +620,7 @@ $("#alert").innerHTML = DATA.stats.slice(3).map(s => `
     <span class="alert-ico">${ICON.bell}</span>
     <div class="alert-body">
       <b>${s.k}</b>
-      <small>${s.u ? s.u + " 마감" : "확인 필요"} · 일정에 함께 정리해 두었어요</small>
+      <small>${s.sub || (s.u ? s.u + " 마감 · 일정에 함께 정리해 두었어요" : "확인 필요 · 일정에 함께 정리해 두었어요")}</small>
     </div>
     <span class="alert-chip">${s.v}</span>
   </div>`).join("");
@@ -571,9 +628,9 @@ $("#alert").innerHTML = DATA.stats.slice(3).map(s => `
 /* ---------------- 히어로 칩 — stats[0]=가동 채널, [1]=오늘 발행/임시저장(DATA.todayVerb), [2]=임시저장 총계 ---------------- */
 const s0 = DATA.stats[0] || {}, s1 = DATA.stats[1] || {}, s2 = DATA.stats[2] || {};
 $("#chips").innerHTML = [
-  { c: "#3ea76a", t: `가동 ${s0.v || 0}채널` },
-  { c: "#e2899f", t: `오늘 ${DATA.todayVerb || "발행"} ${s1.v || 0}편` },
-  { c: "#dfa437", t: `임시저장 ${s2.v || 0}건` }
+  { c: "#3ea76a", t: s0.chip || `가동 ${s0.v || 0}채널` },
+  { c: "#e2899f", t: s1.chip || `오늘 ${DATA.todayVerb || "발행"} ${s1.v || 0}편` },
+  { c: "#dfa437", t: s2.chip || `임시저장 ${s2.v || 0}건` }
 ].map(x => `<span class="chip"><i style="background:${x.c}"></i>${x.t}</span>`).join("");
 
 /* ---------------- stats ---------------- */
