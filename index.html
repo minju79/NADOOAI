@@ -77,13 +77,15 @@
   }
 
   /* ================= alert ================= */
+  #alert{display:grid;gap:8px}
+  #alert:not(:empty){margin-bottom:18px}
   .alert{
-    display:flex;align-items:center;gap:11px;
-    padding:13px 14px;margin:0 0 18px;
+    display:flex;align-items:center;gap:10px;
+    padding:11px 13px;margin:0;
     background:var(--pink-bg);border:1px solid var(--pink-line);border-radius:var(--r);
   }
   .alert-ico{
-    width:30px;height:30px;flex:none;border-radius:9px;background:#fff;
+    width:27px;height:27px;flex:none;border-radius:9px;background:#fff;
     display:grid;place-items:center;color:var(--pink-ink);border:1px solid #fff;
     box-shadow:0 1px 2px rgba(169,93,112,.08);
   }
@@ -486,7 +488,7 @@ const DATA = {
   stats: [
     { v: "4",  u: "채널", k: "가동 중", chip: "가동 4채널" },
     { v: "3",  u: "편",   k: "오늘 글감 (네이버 2 · 티스토리 1)", chip: "오늘 글감 3편" },
-    { v: "2",  u: "건",   k: "보험 청구 (흥국 실손 · 한화 입원일당)", chip: "청구 진행 2건" },
+    { v: "2",  u: "건",   k: "보험 청구 (실손 · 입원일당)", chip: "청구 진행 2건" },
     { v: "대기", u: "",   k: "티스토리 애드센스 재심사", sub: "12/09 재신청 · 구글 심사 결과 메일 대기" },
     { v: "D-2", u: "12/13", k: "Canva Pro 종료 예정", sub: "12/13 마감 · 결제 실패로 종료 예정" }
   ],
@@ -561,10 +563,10 @@ const DATA = {
   ],
   schedule: [
     { d: "12/11", w: "오늘", title: "ChatGPT 맞춤형 GPT 백업", note: "구독 12/11 종료 예정 · 맞춤 GPT 지침·대화 백업", badge: "오늘", cls: "soon", today: true },
-    { d: "12/11", w: "17:00", title: "주간 광주 개발 노트북LM 정리팩 첫 실행", note: "이번 주 개발 소식 + 단계(0~7) 정리 · 이동 중 오디오로", badge: "17:00", cls: "soon", today: true },
-    { d: "12/13", w: "12/13", title: "Canva Pro 종료 예정", note: "결제 실패 · 유지하려면 카드 변경, 아니면 원본 백업", badge: "D-2", cls: "", today: false },
+    { d: "12/11", w: "17:00", title: "주간 광주 개발 노트북LM 정리팩 첫 실행", note: "이번 주 개발 소식 + 단계(0~7) 정리 · 이동 중 오디오로", badge: "오늘", cls: "soon", today: true },
+    { d: "12/13", w: "종료", title: "Canva Pro 종료 예정", note: "결제 실패 · 유지하려면 카드 변경, 아니면 원본 백업", badge: "D-2", cls: "", today: false },
     { d: "12/15", w: "09:00", title: "한국생산성본부 사택 3건 재계약", note: "서류·수수료 조율 · 3월 만기분 선작성", badge: "D-4", cls: "", today: false },
-    { d: "12/18", w: "12/18", title: "소상공인 경영안정 바우처 마감", note: "신청 마감일 · 필요 서류 미리 확인", badge: "D-7", cls: "", today: false },
+    { d: "12/18", w: "마감", title: "소상공인 경영안정 바우처 마감", note: "신청 마감일 · 필요 서류 미리 확인", badge: "D-7", cls: "", today: false },
     { d: "12/19", w: "소멸시효", title: "한화생명 2023년 입원 소멸시효", note: "2023-12-05~19 입원분 · 3년 마지막 날까지 청구", badge: "D-8", cls: "hot", today: false }
   ],
   checks: [
