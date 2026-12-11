@@ -103,7 +103,7 @@
   .mates-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:20px 2px 9px}
   .mates-head h2{font-size:13.5px;font-weight:800;letter-spacing:-0.035em}
   .mates-head span{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:-0.01em}
-  .mates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:18px}
+  .mates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:18px}
   .mate{
     position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;
     padding:13px 7px 11px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);
@@ -329,10 +329,11 @@
   /* ================= desktop ================= */
   @media (min-width:600px){
     .shell{padding:24px 24px calc(116px + env(safe-area-inset-bottom))}
-    .mate{flex-direction:row;justify-content:flex-start;gap:13px;padding:15px 16px;text-align:left}
+    .mates{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+    .mate{padding:15px 10px}
     .mate img{width:56px;height:56px;border-radius:16px}
     .mate b{font-size:13px}
-    .mate em{font-size:10px;text-align:left}
+    .mate em{font-size:10px;text-align:center}
     .greet h2{font-size:26px}
     .stats{gap:10px}
     .stat{padding:14px 15px}
@@ -375,7 +376,7 @@
 
       <div class="mates-head">
         <h2>🤖 AI 비서실 바로가기</h2>
-        <span>셋이서 나눠 맡았어요</span>
+        <span>넷이서 나눠 맡았어요</span>
       </div>
       <div class="mates">
         <a class="mate" href="https://pickle.ai" target="_blank" rel="noopener noreferrer">
@@ -394,6 +395,12 @@
           <img src="assets/avatar-dots.png" alt="도츠 팀장 — 주황색 집 모양 캐릭터" width="400" height="400" loading="lazy">
           <b>도츠 팀장</b>
           <em>ChatGPT · 초안/정리</em>
+          <span class="go" aria-hidden="true">↗</span>
+        </a>
+        <a class="mate" href="https://claude.ai/duet" target="_blank" rel="noopener noreferrer">
+          <img src="assets/avatar-duet.png" alt="듀엣 과장 — 파란색 노트북 캐릭터" width="400" height="400" loading="lazy">
+          <b>듀엣 과장</b>
+          <em>클로드 · 자동화/메일</em>
           <span class="go" aria-hidden="true">↗</span>
         </a>
       </div>
